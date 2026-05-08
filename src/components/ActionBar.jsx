@@ -8,7 +8,7 @@ const TEMPLATES = [
   { key: 'premium', name: 'Premium', accent: '#c9a84c' },
 ]
 
-export default function ActionBar({ pickerUp = false, showPrint = true }) {
+export default function ActionBar({ pickerUp = false }) {
   const { invoice, setTemplate } = useInvoice()
   const [open, setOpen] = useState(false)
 
@@ -51,14 +51,6 @@ export default function ActionBar({ pickerUp = false, showPrint = true }) {
       </button>
 
       <div class="flex items-center gap-2 flex-shrink-0">
-        {showPrint && (
-          <button
-            onClick={() => window.print()}
-            class="px-4 py-2 text-sm font-semibold border border-gray-300 text-gray-700 rounded-lg hover:border-gray-500 transition-colors"
-          >
-            Print
-          </button>
-        )}
         <button
           onClick={() => window.print()}
           class="px-4 py-2 text-sm font-semibold bg-gray-900 text-white rounded-lg hover:bg-black transition-colors"

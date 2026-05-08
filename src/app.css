@@ -9,9 +9,9 @@
 
   body.is-printing > #invoice-print-target {
     display: block !important;
-    padding: 12mm 14mm;
     box-sizing: border-box;
     width: 100%;
+    min-height: 297mm;
   }
 
   #invoice-print-target,

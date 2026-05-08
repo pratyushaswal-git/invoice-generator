@@ -88,6 +88,15 @@ export function InvoiceProvider({ children }) {
     setInvoice(prev => ({ ...prev, template }))
   }
 
+  const resetInvoice = () => {
+    const today = new Date().toISOString().split('T')[0]
+    setInvoice(prev => ({
+      ...initialState,
+      template: prev.template,
+      meta: { ...initialState.meta, issueDate: { value: today, visible: true } },
+    }))
+  }
+
   return (
     <InvoiceContext.Provider value={{
       invoice,
@@ -100,6 +109,7 @@ export function InvoiceProvider({ children }) {
       addTaxRow,
       removeTaxRow,
       setTemplate,
+      resetInvoice,
     }}>
       {children}
     </InvoiceContext.Provider>

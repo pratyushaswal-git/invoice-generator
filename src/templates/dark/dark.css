@@ -3,14 +3,12 @@
   background: #0f1117;
   color: #e2e4e9;
   width: 100%;
+  min-height: 297mm;
   box-sizing: border-box;
-  padding: 40px;
 }
 
 /* ── Card ── */
 .dark-invoice .drk-card {
-  border: 1px solid #2a2d35;
-  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -271,10 +269,6 @@
 
 /* ── Print ── */
 @media print {
-  .dark-invoice {
-    padding: 0 !important;
-  }
-
   .dark-invoice .drk-logo-img {
     filter: none !important;
   }

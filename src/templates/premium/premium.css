@@ -5,7 +5,14 @@
   background: #ffffff;
   color: #1a2332;
   width: 100%;
+  min-height: 297mm;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.premium-invoice .prem-totals-section {
+  margin-bottom: auto;
 }
 
 /* ── Gold top bar ── */
@@ -299,6 +306,6 @@
 /* ── Print ── */
 @media print {
   .premium-invoice {
-    min-height: unset;
+    background: #ffffff !important;
   }
 }

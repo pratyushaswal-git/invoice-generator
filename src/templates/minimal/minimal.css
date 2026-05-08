@@ -3,6 +3,7 @@
   background: #ffffff;
   color: #000000;
   width: 100%;
+  min-height: 297mm;
   box-sizing: border-box;
   padding: 48px 52px;
 }
@@ -242,8 +243,4 @@
 }
 
 /* ── Print ── */
-@media print {
-  .minimal-invoice {
-    padding: 0;
-  }
-}
+/* Print: keep the screen padding (48px 52px ≈ 13mm × 14mm) for text breathing room */

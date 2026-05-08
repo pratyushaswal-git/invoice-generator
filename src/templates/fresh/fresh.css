@@ -3,16 +3,17 @@
   background: #f4f6f5;
   color: #1a1a1a;
   width: 100%;
+  min-height: 297mm;
   box-sizing: border-box;
-  padding: 32px;
 }
 
 /* ── Card ── */
 .fresh-invoice .fre-card {
   background: #ffffff;
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
   border-left: 4px solid #3d7a6e;
+  min-height: 297mm;
 }
 
 /* ── Header ── */
@@ -285,13 +286,7 @@
 
 /* ── Print ── */
 @media print {
-  .fresh-invoice {
-    padding: 0;
-    background: #fff;
-  }
-
   .fresh-invoice .fre-card {
-    border-radius: 0;
     box-shadow: none;
   }
 }

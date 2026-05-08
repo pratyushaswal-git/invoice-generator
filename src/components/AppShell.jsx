@@ -42,7 +42,7 @@ export default function AppShell() {
 
       {/* Mobile bottom bar — fixed */}
       <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 z-20">
-        <ActionBar pickerUp showPrint={false} />
+        <ActionBar pickerUp />
         <p class="text-center text-xs text-gray-400 mt-1">Select "Save as PDF" in the print dialog</p>
       </div>
 
