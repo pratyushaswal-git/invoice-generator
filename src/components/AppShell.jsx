@@ -12,17 +12,17 @@ export default function AppShell() {
       </div>
 
       {/* Two-column layout */}
-      <div class="flex-1 md:grid md:grid-cols-[420px_1fr]">
+      <div class="flex-1 md:grid md:grid-cols-[420px_1fr] overflow-x-hidden">
 
         {/* Left — form panel (scrollable) */}
-        <div class="bg-white border-r border-gray-200 overflow-y-auto md:h-screen md:sticky md:top-0">
+        <div class="bg-white border-r border-gray-200 overflow-y-auto overflow-x-hidden md:h-screen md:sticky md:top-0 min-w-0">
           <div class="px-5 py-6">
             <FormPanel />
           </div>
         </div>
 
         {/* Right — preview panel */}
-        <div class="bg-gray-100 flex flex-col">
+        <div class="bg-gray-100 flex flex-col min-w-0 overflow-x-hidden">
           {/* Desktop action bar — sticky at top of preview */}
           <div class="hidden md:flex sticky top-0 z-20 bg-white border-b border-gray-200 px-6 py-3 items-center gap-4">
             <ActionBar />
