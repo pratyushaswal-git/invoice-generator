@@ -269,57 +269,10 @@
   margin: 0;
 }
 
-/* ── Print: override dark colors ── */
+/* ── Print ── */
 @media print {
   .dark-invoice {
-    background: #fff !important;
-    color: #000 !important;
     padding: 0 !important;
-  }
-
-  .dark-invoice .drk-card {
-    border-color: #ccc !important;
-  }
-
-  .dark-invoice .drk-header,
-  .dark-invoice .drk-meta-bar,
-  .dark-invoice .drk-address-col,
-  .dark-invoice .drk-items-section,
-  .dark-invoice .drk-totals-section,
-  .dark-invoice .drk-footer {
-    background: #fff !important;
-  }
-
-  .dark-invoice .drk-invoice-word,
-  .dark-invoice .drk-company-name,
-  .dark-invoice .drk-address-name {
-    color: #000 !important;
-  }
-
-  .dark-invoice .drk-company-tagline,
-  .dark-invoice .drk-address-line,
-  .dark-invoice .drk-footer-value,
-  .dark-invoice .drk-totals-label,
-  .dark-invoice .drk-meta-value {
-    color: #444 !important;
-  }
-
-  .dark-invoice .drk-items-table thead tr {
-    background: #f0f0f0 !important;
-  }
-
-  .dark-invoice .drk-items-table td,
-  .dark-invoice .drk-totals-amount {
-    color: #000 !important;
-  }
-
-  .dark-invoice .drk-items-table td,
-  .dark-invoice .drk-totals-row,
-  .dark-invoice .drk-address-block,
-  .dark-invoice .drk-address-col + .drk-address-col,
-  .dark-invoice .drk-header,
-  .dark-invoice .drk-meta-bar {
-    border-color: #ddd !important;
   }
 
   .dark-invoice .drk-logo-img {
