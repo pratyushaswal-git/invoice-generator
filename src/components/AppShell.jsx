@@ -1,4 +1,5 @@
 import { useInvoice } from '../context/InvoiceContext.jsx'
+import FormPanel from './form/FormPanel.jsx'
 
 export default function AppShell({ onChangeTemplate }) {
   const { invoice } = useInvoice()
@@ -30,11 +31,7 @@ export default function AppShell({ onChangeTemplate }) {
         {/* Left — form panel (scrollable) */}
         <div class="bg-white border-r border-gray-200 overflow-y-auto md:h-screen md:sticky md:top-0">
           <div class="px-5 py-6">
-            <div class="text-xs text-gray-400 uppercase tracking-widest mb-6 font-medium">
-              Invoice details
-            </div>
-            {/* FormPanel will go here */}
-            <div class="text-sm text-gray-400">Form coming soon…</div>
+            <FormPanel />
           </div>
         </div>
 
