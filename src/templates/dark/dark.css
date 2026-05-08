@@ -1,0 +1,336 @@
+.dark-invoice {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0f1117;
+  color: #e2e4e9;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px;
+}
+
+/* ── Card ── */
+.dark-invoice .drk-card {
+  border: 1px solid #2a2d35;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.dark-invoice .drk-header {
+  padding: 32px 36px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #2a2d35;
+}
+
+.dark-invoice .drk-company-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.dark-invoice .drk-logo-img {
+  height: 40px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.dark-invoice .drk-company-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 4px;
+  letter-spacing: 0.2px;
+}
+
+.dark-invoice .drk-company-tagline {
+  font-size: 12px;
+  color: #8b8fa8;
+  margin: 0;
+}
+
+.dark-invoice .drk-invoice-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dark-invoice .drk-invoice-word {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  line-height: 1;
+}
+
+.dark-invoice .drk-invoice-number {
+  font-size: 11px;
+  color: #6366f1;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+/* ── Meta bar ── */
+.dark-invoice .drk-meta-bar {
+  display: flex;
+  gap: 28px;
+  padding: 16px 36px;
+  background: #0f1117;
+  border-bottom: 1px solid #2a2d35;
+  flex-wrap: wrap;
+}
+
+.dark-invoice .drk-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dark-invoice .drk-meta-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.dark-invoice .drk-meta-value {
+  font-size: 12px;
+  color: #e2e4e9;
+}
+
+/* ── Address block ── */
+.dark-invoice .drk-address-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid #2a2d35;
+}
+
+.dark-invoice .drk-address-col {
+  padding: 24px 36px;
+}
+
+.dark-invoice .drk-address-col + .drk-address-col {
+  border-left: 1px solid #2a2d35;
+}
+
+.dark-invoice .drk-section-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #6366f1;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.dark-invoice .drk-address-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.dark-invoice .drk-address-line {
+  font-size: 12px;
+  color: #8b8fa8;
+  margin: 0 0 2px;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+/* ── Line items ── */
+.dark-invoice .drk-items-section {
+  padding: 0 36px;
+}
+
+.dark-invoice .drk-items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dark-invoice .drk-items-table thead tr {
+  background: #1c1f2a;
+}
+
+.dark-invoice .drk-items-table th {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #6366f1;
+  font-weight: 500;
+  padding: 11px 10px;
+  text-align: left;
+}
+
+.dark-invoice .drk-items-table th:not(:first-child) {
+  text-align: right;
+}
+
+.dark-invoice .drk-items-table td {
+  padding: 12px 10px;
+  font-size: 13px;
+  color: #e2e4e9;
+  border-bottom: 1px solid #2a2d35;
+  vertical-align: top;
+}
+
+.dark-invoice .drk-items-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dark-invoice .drk-item-note {
+  font-size: 11px;
+  color: #8b8fa8;
+  margin-top: 3px;
+}
+
+/* ── Totals ── */
+.dark-invoice .drk-totals-section {
+  padding: 12px 36px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dark-invoice .drk-totals-table {
+  width: 272px;
+}
+
+.dark-invoice .drk-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: #8b8fa8;
+  border-bottom: 1px solid #2a2d35;
+}
+
+.dark-invoice .drk-totals-row.drk-total-final {
+  background: #6366f1;
+  border-radius: 5px;
+  margin-top: 8px;
+  padding: 11px 12px;
+  border-bottom: none;
+}
+
+.dark-invoice .drk-totals-row.drk-total-final .drk-totals-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dark-invoice .drk-totals-row.drk-total-final .drk-totals-amount {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dark-invoice .drk-totals-label {
+  color: #8b8fa8;
+}
+
+.dark-invoice .drk-totals-amount {
+  font-variant-numeric: tabular-nums;
+  color: #e2e4e9;
+}
+
+/* ── Footer ── */
+.dark-invoice .drk-footer {
+  background: #0f1117;
+  margin-top: 20px;
+  padding: 20px 36px;
+  border-top: 1px solid #2a2d35;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.dark-invoice .drk-footer-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #6366f1;
+  font-weight: 500;
+  margin: 0 0 5px;
+}
+
+.dark-invoice .drk-footer-value {
+  font-size: 11px;
+  color: #8b8fa8;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* ── Print: override dark colors ── */
+@media print {
+  body > * { display: none !important; }
+  #invoice-print-target { display: block !important; }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  .dark-invoice {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+
+  .dark-invoice .drk-card {
+    border-color: #ccc !important;
+  }
+
+  .dark-invoice .drk-header,
+  .dark-invoice .drk-meta-bar,
+  .dark-invoice .drk-address-col,
+  .dark-invoice .drk-items-section,
+  .dark-invoice .drk-totals-section,
+  .dark-invoice .drk-footer {
+    background: #fff !important;
+  }
+
+  .dark-invoice .drk-invoice-word,
+  .dark-invoice .drk-company-name,
+  .dark-invoice .drk-address-name {
+    color: #000 !important;
+  }
+
+  .dark-invoice .drk-company-tagline,
+  .dark-invoice .drk-address-line,
+  .dark-invoice .drk-footer-value,
+  .dark-invoice .drk-totals-label,
+  .dark-invoice .drk-meta-value {
+    color: #444 !important;
+  }
+
+  .dark-invoice .drk-items-table thead tr {
+    background: #f0f0f0 !important;
+  }
+
+  .dark-invoice .drk-items-table td,
+  .dark-invoice .drk-totals-amount {
+    color: #000 !important;
+  }
+
+  .dark-invoice .drk-items-table td,
+  .dark-invoice .drk-totals-row,
+  .dark-invoice .drk-address-block,
+  .dark-invoice .drk-address-col + .drk-address-col,
+  .dark-invoice .drk-header,
+  .dark-invoice .drk-meta-bar {
+    border-color: #ddd !important;
+  }
+
+  .dark-invoice .drk-logo-img {
+    filter: none !important;
+  }
+}
