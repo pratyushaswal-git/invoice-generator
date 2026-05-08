@@ -9,7 +9,7 @@ export default function App() {
   return (
     <InvoiceProvider>
       {step === 0 && <TemplateSelector onSelect={() => setStep(1)} />}
-      {step === 1 && <AppShell onChangeTemplate={() => setStep(0)} />}
+      {step === 1 && <AppShell />}
     </InvoiceProvider>
   )
 }

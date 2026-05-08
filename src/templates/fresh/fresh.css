@@ -57,6 +57,14 @@
   flex-shrink: 0;
 }
 
+.fresh-invoice .fre-invoice-word {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin: 0 0 10px;
+  letter-spacing: -0.3px;
+}
+
 .fresh-invoice .fre-invoice-badge {
   display: inline-block;
   background: #3d7a6e;

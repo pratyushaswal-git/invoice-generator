@@ -43,6 +43,7 @@ export default function Fresh({ invoice }) {
           </div>
 
           <div class="fre-invoice-block">
+            <p class="fre-invoice-word">Invoice</p>
             {shouldShow(meta.invoiceNumber) && (
               <div class="fre-invoice-badge">{meta.invoiceNumber.value}</div>
             )}

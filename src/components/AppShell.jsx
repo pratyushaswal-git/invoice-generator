@@ -1,29 +1,14 @@
-import { useInvoice } from '../context/InvoiceContext.jsx'
 import FormPanel from './form/FormPanel.jsx'
 import TemplateWrapper from '../templates/TemplateWrapper.jsx'
+import ActionBar from './ActionBar.jsx'
 
-export default function AppShell({ onChangeTemplate }) {
-  const { invoice } = useInvoice()
-
+export default function AppShell() {
   return (
     <div class="min-h-screen bg-gray-100 flex flex-col">
-      {/* Mobile action bar — top */}
-      <div class="md:hidden sticky top-0 z-20 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between gap-3">
+
+      {/* Mobile top bar */}
+      <div class="md:hidden sticky top-0 z-20 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
         <span class="text-sm font-semibold text-gray-800">Invoice Generator</span>
-        <div class="flex items-center gap-2">
-          <button
-            onClick={onChangeTemplate}
-            class="text-xs text-gray-500 underline underline-offset-2"
-          >
-            Change design
-          </button>
-          <button
-            onClick={() => window.print()}
-            class="px-3 py-1.5 text-xs font-semibold bg-gray-900 text-white rounded-lg"
-          >
-            Print / Save PDF
-          </button>
-        </div>
       </div>
 
       {/* Two-column layout */}
@@ -39,31 +24,12 @@ export default function AppShell({ onChangeTemplate }) {
         {/* Right — preview panel */}
         <div class="bg-gray-100 flex flex-col">
           {/* Desktop action bar — sticky at top of preview */}
-          <div class="hidden md:flex sticky top-0 z-20 bg-white border-b border-gray-200 px-6 py-3 items-center justify-between gap-4">
-            <button
-              onClick={onChangeTemplate}
-              class="text-xs text-gray-500 hover:text-gray-800 underline underline-offset-2 transition-colors"
-            >
-              Change design
-            </button>
-            <div class="flex items-center gap-3">
-              <button
-                onClick={() => window.print()}
-                class="px-4 py-2 text-sm font-semibold bg-gray-900 text-white rounded-lg hover:bg-black transition-colors"
-              >
-                Download PDF
-              </button>
-              <button
-                onClick={() => window.print()}
-                class="px-4 py-2 text-sm font-semibold border border-gray-300 text-gray-700 rounded-lg hover:border-gray-500 transition-colors"
-              >
-                Print
-              </button>
-            </div>
+          <div class="hidden md:flex sticky top-0 z-20 bg-white border-b border-gray-200 px-6 py-3 items-center gap-4">
+            <ActionBar />
           </div>
 
           {/* Invoice preview */}
-          <div class="flex-1 p-6 flex justify-center">
+          <div class="flex-1 p-6 flex justify-center pb-20 md:pb-6">
             <div class="w-full max-w-[794px]">
               <div class="shadow-sm">
                 <TemplateWrapper />
@@ -74,16 +40,12 @@ export default function AppShell({ onChangeTemplate }) {
 
       </div>
 
-      {/* Mobile: bottom print button */}
-      <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3">
-        <button
-          onClick={() => window.print()}
-          class="w-full py-3 text-sm font-semibold bg-gray-900 text-white rounded-xl"
-        >
-          Download PDF
-        </button>
+      {/* Mobile bottom bar — fixed */}
+      <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 z-20">
+        <ActionBar pickerUp showPrint={false} />
         <p class="text-center text-xs text-gray-400 mt-1">Select "Save as PDF" in the print dialog</p>
       </div>
+
     </div>
   )
 }
