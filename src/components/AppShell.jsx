@@ -1,5 +1,6 @@
 import { useInvoice } from '../context/InvoiceContext.jsx'
 import FormPanel from './form/FormPanel.jsx'
+import TemplateWrapper from '../templates/TemplateWrapper.jsx'
 
 export default function AppShell({ onChangeTemplate }) {
   const { invoice } = useInvoice()
@@ -64,16 +65,8 @@ export default function AppShell({ onChangeTemplate }) {
           {/* Invoice preview */}
           <div class="flex-1 p-6 flex justify-center">
             <div class="w-full max-w-[794px]">
-              {/* On mobile, scale down the preview */}
-              <div class="origin-top-left md:scale-100"
-                   style="transform-origin: top left;">
-                <div id="invoice-print-target"
-                     class="bg-white shadow-sm min-h-[1123px] w-full">
-                  {/* Template will be rendered here */}
-                  <div class="p-8 text-sm text-gray-400">
-                    Preview will appear here once a template is loaded…
-                  </div>
-                </div>
+              <div class="shadow-sm">
+                <TemplateWrapper />
               </div>
             </div>
           </div>

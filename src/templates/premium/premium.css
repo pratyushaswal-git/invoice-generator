@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+.premium-invoice {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #ffffff;
+  color: #1a2332;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Gold top bar ── */
+.premium-invoice .prem-top-bar {
+  height: 4px;
+  background: #c9a84c;
+}
+
+/* ── Header ── */
+.premium-invoice .prem-header {
+  background: #17263a;
+  padding: 28px 36px 24px;
+  color: #fff;
+}
+
+.premium-invoice .prem-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.premium-invoice .prem-company-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.premium-invoice .prem-logo-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.premium-invoice .prem-initials-box {
+  width: 44px;
+  height: 44px;
+  background: #c9a84c;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #17263a;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.premium-invoice .prem-company-name {
+  font-size: 17px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.premium-invoice .prem-company-tagline {
+  font-size: 12px;
+  color: #8da8c4;
+  margin: 0;
+}
+
+.premium-invoice .prem-invoice-title-block {
+  text-align: right;
+}
+
+.premium-invoice .prem-invoice-word {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 40px;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+}
+
+.premium-invoice .prem-invoice-number {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c9a84c;
+  margin-top: 7px;
+}
+
+/* Header meta row */
+.premium-invoice .prem-header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 16px;
+}
+
+.premium-invoice .prem-header-dates {
+  display: flex;
+  gap: 28px;
+}
+
+.premium-invoice .prem-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.premium-invoice .prem-meta-item-right {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-end;
+}
+
+.premium-invoice .prem-meta-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #8da8c4;
+}
+
+.premium-invoice .prem-meta-value {
+  font-size: 12px;
+  color: #e8edf2;
+}
+
+/* ── Address block ── */
+.premium-invoice .prem-address-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 24px 36px;
+  border-bottom: 1px solid #ede9e0;
+  gap: 0;
+}
+
+.premium-invoice .prem-address-col {
+  padding-right: 24px;
+}
+
+.premium-invoice .prem-address-col + .prem-address-col {
+  padding-right: 0;
+  padding-left: 24px;
+  border-left: 1px solid #ede9e0;
+}
+
+.premium-invoice .prem-address-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #c9a84c;
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.premium-invoice .prem-address-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #17263a;
+  margin: 0 0 4px;
+}
+
+.premium-invoice .prem-address-line {
+  font-size: 12px;
+  color: #5a6a7a;
+  margin: 0 0 3px;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+/* ── Line items ── */
+.premium-invoice .prem-items-section {
+  padding: 0 36px;
+}
+
+.premium-invoice .prem-items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.premium-invoice .prem-items-table th {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #c9a84c;
+  font-weight: 500;
+  padding: 14px 8px 10px;
+  border-bottom: 1px solid #ede9e0;
+  text-align: left;
+}
+
+.premium-invoice .prem-items-table th:not(:first-child) {
+  text-align: right;
+}
+
+.premium-invoice .prem-items-table td {
+  padding: 11px 8px;
+  font-size: 13px;
+  color: #1a2332;
+  border-bottom: 1px solid #f0ece4;
+  vertical-align: top;
+}
+
+.premium-invoice .prem-items-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.premium-invoice .prem-item-note {
+  font-size: 11px;
+  color: #8a9aaa;
+  margin-top: 3px;
+}
+
+/* ── Totals ── */
+.premium-invoice .prem-totals-section {
+  padding: 12px 36px 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.premium-invoice .prem-totals-table {
+  width: 288px;
+}
+
+.premium-invoice .prem-totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: #5a6a7a;
+}
+
+.premium-invoice .prem-totals-row.prem-total-final {
+  background: #17263a;
+  border-radius: 4px;
+  margin-top: 8px;
+  padding: 11px 12px;
+}
+
+.premium-invoice .prem-totals-row.prem-total-final .prem-totals-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #8da8c4;
+  font-weight: 500;
+}
+
+.premium-invoice .prem-totals-row.prem-total-final .prem-totals-amount {
+  font-size: 18px;
+  font-weight: 600;
+  color: #c9a84c;
+}
+
+.premium-invoice .prem-totals-label {
+  color: #5a6a7a;
+}
+
+.premium-invoice .prem-totals-amount {
+  font-weight: 500;
+  color: #1a2332;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Footer ── */
+.premium-invoice .prem-footer {
+  background: #faf9f7;
+  padding: 20px 36px;
+  border-top: 1px solid #ede9e0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.premium-invoice .prem-footer-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #c9a84c;
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+
+.premium-invoice .prem-footer-value {
+  font-size: 11px;
+  color: #5a6a7a;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* ── Print ── */
+@media print {
+  body > * { display: none !important; }
+  #invoice-print-target { display: block !important; }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  .premium-invoice {
+    min-height: unset;
+  }
+}
