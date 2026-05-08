@@ -243,14 +243,6 @@
 
 /* ── Print ── */
 @media print {
-  body > * { display: none !important; }
-  #invoice-print-target { display: block !important; }
-
-  @page {
-    size: A4 portrait;
-    margin: 12mm 14mm;
-  }
-
   .minimal-invoice {
     padding: 0;
   }

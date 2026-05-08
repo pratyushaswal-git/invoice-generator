@@ -3,8 +3,15 @@
 @tailwind utilities;
 
 @media print {
-  body > * { display: none !important; }
-  #invoice-print-target { display: block !important; }
+  body * { visibility: hidden; }
+  #invoice-print-target,
+  #invoice-print-target * { visibility: visible; }
+  #invoice-print-target {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
 
   @page {
     size: A4 portrait;
