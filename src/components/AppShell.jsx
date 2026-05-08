@@ -2,7 +2,7 @@ import FormPanel from './form/FormPanel.jsx'
 import TemplateWrapper from '../templates/TemplateWrapper.jsx'
 import ActionBar from './ActionBar.jsx'
 
-export default function AppShell() {
+export default function AppShell({ onSave, savedFeedback = false }) {
   return (
     <div class="min-h-screen bg-gray-100 flex flex-col">
 
@@ -25,7 +25,7 @@ export default function AppShell() {
         <div class="bg-gray-100 flex flex-col min-w-0 overflow-x-hidden">
           {/* Desktop action bar — sticky at top of preview */}
           <div class="hidden md:flex sticky top-0 z-20 bg-white border-b border-gray-200 px-6 py-3 items-center gap-4">
-            <ActionBar />
+            <ActionBar onSave={onSave} savedFeedback={savedFeedback} />
           </div>
 
           {/* Invoice preview */}
@@ -42,7 +42,7 @@ export default function AppShell() {
 
       {/* Mobile bottom bar — fixed */}
       <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 z-20">
-        <ActionBar pickerUp />
+        <ActionBar pickerUp onSave={onSave} savedFeedback={savedFeedback} />
         <p class="text-center text-xs text-gray-400 mt-1">Select "Save as PDF" in the print dialog</p>
       </div>
 

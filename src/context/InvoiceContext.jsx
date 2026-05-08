@@ -4,8 +4,9 @@ import { initialState } from '../state/initialState.js'
 
 export const InvoiceContext = createContext(null)
 
-export function InvoiceProvider({ children }) {
+export function InvoiceProvider({ children, initialInvoice }) {
   const [invoice, setInvoice] = useState(() => {
+    if (initialInvoice) return initialInvoice
     const today = new Date().toISOString().split('T')[0]
     return {
       ...initialState,

@@ -1,6 +1,6 @@
 # Invoice Generator
 
-A fast, client-side invoice generator for business owners and solopreneurs. Fill in your details, pick a template, and save as PDF directly from the browser — no login, no backend, no data stored anywhere.
+A fast, client-side invoice generator for freelancers and small businesses. Fill in your details, pick a template, and save as PDF directly from the browser.
 
 **Live URL:** _(deploy to Hostinger — see below)_  
 **Repository:** https://github.com/pratyushaswal-git/invoice-generator
@@ -9,13 +9,31 @@ A fast, client-side invoice generator for business owners and solopreneurs. Fill
 
 ## Features
 
+### Editor (Phase 1)
 - 4 invoice templates: Clean, Fresh, Dark, Premium
 - Business + client details with per-field visibility toggles
 - Line items with auto-calculated amounts
 - Custom tax / charge rows (percentage or fixed)
-- Logo upload
-- PDF export via browser print dialog (zero dependencies)
+- Logo upload (base64 — no server needed)
+- PDF export via browser print dialog — zero dependencies
 - Fully responsive — works on mobile
+
+### Auth & Dashboard (Phase 2)
+- Login / logout (demo credentials, `sessionStorage`)
+- Business profile — save once, auto-fills every new invoice
+- Dashboard — list, open, and delete saved invoices
+- Save button — creates or updates invoices in `localStorage`
+- Auto invoice numbering (INV-001, INV-002, …)
+- Pre-seeded demo data visible immediately after first login
+
+---
+
+## Demo credentials
+
+| Email | Password | Notes |
+|---|---|---|
+| demo@example.com | demo123 | Pre-seeded: 2 invoices + business profile |
+| test@example.com | test123 | Empty — demonstrates the new-user experience |
 
 ---
 
@@ -23,37 +41,24 @@ A fast, client-side invoice generator for business owners and solopreneurs. Fill
 
 | Layer | Choice |
 |---|---|
-| Framework | [Preact](https://preactjs.com/) (3KB, React-compatible) |
+| Framework | [Preact](https://preactjs.com/) 10 — 3KB, React-compatible API |
 | Build tool | [Vite 5](https://vitejs.dev/) |
-| Styling | Tailwind CSS (app shell) + plain CSS (templates) |
+| Routing | [wouter](https://github.com/molefrog/wouter) 2 — 1.5KB |
+| Styling | Tailwind CSS (app shell) + plain CSS (invoice templates) |
 | PDF export | `window.print()` — browser native |
-| Runtime deps | `preact` only |
+| Storage | `localStorage` (invoices, profile) · `sessionStorage` (session) |
+| Runtime deps | `preact` + `wouter` only |
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) v18 or later
-- npm (comes with Node)
-
-### Install dependencies
-
 ```bash
 npm install
-```
-
-### Start the dev server
-
-```bash
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. The page hot-reloads on every file save.
-
-### Stop the dev server
-
-Press **Ctrl + C** in the terminal where `npm run dev` is running.
+Open **http://localhost:5173**. Log in with `demo@example.com` / `demo123`.
 
 ---
 
@@ -63,35 +68,27 @@ Press **Ctrl + C** in the terminal where `npm run dev` is running.
 npm run build
 ```
 
-Output goes to the `/dist` folder. To preview the production build locally before deploying:
+Output goes to `/dist`. Preview locally before deploying:
 
 ```bash
 npm run preview
 ```
-
-This serves `/dist` at **http://localhost:4173**. Stop it with **Ctrl + C**.
 
 ---
 
 ## Deploying to Hostinger
 
 1. Run `npm run build`
-2. Open **Hostinger hPanel → File Manager**
-3. Navigate to `public_html/`
-4. Upload the entire contents of the `/dist` folder (not the folder itself — the files inside it)
-   - `index.html`
-   - `assets/` folder
+2. Open **Hostinger hPanel → File Manager → `public_html/`**
+3. Upload the entire contents of `/dist` (`index.html` + `assets/`)
 
-Alternatively, use FTP (FileZilla, Cyberduck) with your Hostinger FTP credentials.
+Alternatively, use FTP (FileZilla, Cyberduck).
 
-> No `.htaccess` or server config needed — this is a pure static app.
+> No `.htaccess` or server config needed — pure static app.
 
-If you want to host at a subdirectory (e.g. `yourdomain.com/invoices/`), update `vite.config.js`:
+If hosting at a subdirectory (e.g. `yourdomain.com/invoices/`), set `base` in `vite.config.js`:
 ```js
-export default defineConfig({
-  base: '/invoices/',
-  // ...
-})
+base: '/invoices/'
 ```
 
 ---
@@ -100,63 +97,30 @@ export default defineConfig({
 
 ```
 src/
-├── main.jsx                    # App entry point
-├── App.jsx                     # Step routing (0 = template selector, 1 = editor)
-├── app.css                     # Tailwind base + global print rules
-│
-├── state/
-│   └── initialState.js         # Single source of truth for invoice data shape
-│
-├── context/
-│   └── InvoiceContext.jsx      # Global state + useInvoice() hook
-│
-├── utils/
-│   ├── calc.js                 # Subtotal / tax / total calculations
-│   ├── shouldShow.js           # Field visibility logic for templates
-│   └── formatCurrency.js       # Indian-locale number formatting
-│
-├── components/
-│   ├── TemplateSelector.jsx    # Full-screen template picker (step 0)
-│   ├── AppShell.jsx            # Two-panel editor layout (step 1)
-│   │
-│   └── form/
-│       ├── FormPanel.jsx       # Compositor — renders all form sections
-│       ├── FieldRow.jsx        # Reusable label + input + eye-toggle
-│       ├── LogoUpload.jsx      # File → base64 logo input
-│       ├── BusinessSection.jsx
-│       ├── ClientSection.jsx
-│       ├── MetaSection.jsx     # Invoice number, dates, currency
-│       ├── LineItemsSection.jsx
-│       ├── TaxRowsSection.jsx
-│       └── FooterSection.jsx
-│
-└── templates/
-    ├── index.js                # Lazy imports for all 4 templates
-    ├── TemplateWrapper.jsx     # Suspense boundary
-    ├── minimal/
-    ├── fresh/
-    ├── dark/
-    └── premium/
+├── services/               Auth, profile, invoices CRUD, seed data
+├── context/                InvoiceContext, AuthContext
+├── pages/                  LoginPage, DashboardPage, ProfilePage, EditorPage
+├── components/             NavHeader, ActionBar, AppShell, form fields
+│   └── form/               FieldRow, LogoUpload, section components
+├── templates/              minimal · fresh · dark · premium (lazy chunks)
+├── state/                  initialState.js — invoice data shape
+└── utils/                  calc.js, formatCurrency.js, shouldShow.js
 ```
 
 ---
 
 ## How PDF Export Works
 
-Click **Download PDF** or **Print**. The browser print dialog opens. Select **"Save as PDF"** as the destination.
+Click **Download PDF**. The browser print dialog opens — select **"Save as PDF"** as the destination.
 
-Each invoice template has a `@media print` stylesheet that:
-- Hides everything except the invoice
-- Sets A4 page size and margins
-- Preserves colors (navy header, gold accents, etc.)
-
-No PDF library is used — the output is pixel-perfect, text-selectable, and zero-overhead.
+Each template has a `@media print` stylesheet that hides everything except the invoice, sets A4 page size and margins, and preserves colors. Output is pixel-perfect and text-selectable with zero JS overhead.
 
 ---
 
 ## Development Notes
 
 - Import hooks from `preact/hooks`, not `react`
-- Tailwind is for the app shell only — do not use Tailwind classes inside template JSX files
-- All invoice state lives in `InvoiceContext` — components read/write via `useInvoice()`
+- Tailwind is for the app shell only — do not use Tailwind inside template JSX
+- All invoice state lives in `InvoiceContext` — read/write via `useInvoice()`
 - `shouldShow(field)` must be called before rendering any optional field in a template
+- Auth is demo-only: hardcoded credentials, no hashing, `sessionStorage` only
