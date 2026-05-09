@@ -9,6 +9,12 @@ export default function NavHeader({ backToDashboard = false }) {
 
   const isActive = (path) => location === path
 
+  const handleLogout = () => {
+    if (window.confirm('Log out of your account?')) {
+      logout()
+    }
+  }
+
   const navLink = (href, label) => (
     <Link
       href={href}
@@ -52,7 +58,7 @@ export default function NavHeader({ backToDashboard = false }) {
           {navLink('/dashboard', 'Dashboard')}
           {navLink('/profile', 'Profile')}
           <button
-            onClick={logout}
+            onClick={handleLogout}
             class="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
           >
             Logout
@@ -89,7 +95,7 @@ export default function NavHeader({ backToDashboard = false }) {
             Profile
           </Link>
           <button
-            onClick={() => { setMenuOpen(false); logout() }}
+            onClick={() => { setMenuOpen(false); handleLogout() }}
             class="text-sm font-medium text-gray-500 text-left"
           >
             Logout
