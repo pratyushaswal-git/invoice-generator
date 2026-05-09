@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext.jsx'
 export default function LoginPage() {
   const { login } = useAuth()
   const [, navigate] = useLocation()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState('demo@example.com')
+  const [password, setPassword] = useState('demo123')
   const [error, setError] = useState('')
 
   const handleSubmit = (e) => {
@@ -80,9 +80,13 @@ export default function LoginPage() {
         </div>
 
         {/* Demo hint */}
-        <p class="text-center text-xs text-gray-400 mt-5">
-          Demo credentials: demo@example.com / demo123
-        </p>
+        <div class="mt-5 bg-gray-50 border border-gray-200 rounded-lg p-3 text-xs text-gray-600">
+          <p class="font-semibold text-gray-700 mb-1.5">Demo credentials</p>
+          <div class="space-y-1 font-mono">
+            <p><span class="text-gray-400">demo:</span> demo@example.com / demo123</p>
+            <p><span class="text-gray-400">test:</span> test@example.com / test123</p>
+          </div>
+        </div>
       </div>
     </div>
   )
