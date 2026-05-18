@@ -14,15 +14,15 @@ export default function AppShell({ onSave, savedFeedback = false }) {
       {/* Two-column layout */}
       <div class="flex-1 md:grid md:grid-cols-[420px_1fr]">
 
-        {/* Left — form panel (scrollable) */}
-        <div class="bg-white border-r border-gray-200 overflow-y-auto overflow-x-hidden md:h-[calc(100vh-3.5rem)] md:sticky md:top-14 min-w-0">
+        {/* Left — form panel (scrollable). overflow-x-clip (NOT hidden) so the scroll container stays single-axis */}
+        <div class="bg-white border-r border-gray-200 overflow-y-auto overflow-x-clip md:h-[calc(100vh-3.5rem)] md:sticky md:top-14 min-w-0">
           <div class="px-5 py-6">
             <FormPanel />
           </div>
         </div>
 
-        {/* Right — preview panel */}
-        <div class="bg-gray-100 flex flex-col min-w-0 overflow-x-hidden">
+        {/* Right — preview panel. overflow-x-clip (NOT hidden) so action-bar sticky stays relative to viewport */}
+        <div class="bg-gray-100 flex flex-col min-w-0 overflow-x-clip">
           {/* Desktop action bar — sticky at top of preview (below NavHeader) */}
           <div class="hidden md:flex sticky top-14 z-20 bg-white border-b border-gray-200 px-6 py-3 items-center gap-4">
             <ActionBar onSave={onSave} savedFeedback={savedFeedback} />
