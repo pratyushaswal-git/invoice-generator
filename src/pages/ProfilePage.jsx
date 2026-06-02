@@ -5,6 +5,7 @@ import NavHeader from '../components/NavHeader.jsx'
 import FieldRow from '../components/form/FieldRow.jsx'
 import Card from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
+import { Spinner } from '../components/ui/Loader.jsx'
 import { ImageIcon, CheckIcon } from '../components/ui/icons.jsx'
 
 const EMPTY_PROFILE = {
@@ -25,8 +26,11 @@ export default function ProfilePage() {
   const logoInputRef = useRef(null)
 
   useEffect(() => {
-    const existing = getProfile(session.userId)
-    if (existing) setProfile(existing)
+    let active = true
+    getProfile(session.userId).then((existing) => {
+      if (active && existing) setProfile(existing)
+    })
+    return () => { active = false }
   }, [])
 
   const setField = (field, value) => {
@@ -56,8 +60,12 @@ export default function ProfilePage() {
     if (logoInputRef.current) logoInputRef.current.value = ''
   }
 
-  const handleSave = () => {
-    saveProfile(session.userId, profile)
+  const [saving, setSaving] = useState(false)
+
+  const handleSave = async () => {
+    setSaving(true)
+    await saveProfile(session.userId, profile)
+    setSaving(false)
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)
   }
@@ -133,7 +141,9 @@ export default function ProfilePage() {
               <CheckIcon size={15} /> Profile saved
             </span>
           )}
-          <Button onClick={handleSave} size="lg">Save Profile</Button>
+          <Button onClick={handleSave} size="lg" disabled={saving}>
+            {saving ? <Spinner size={18} class="text-white" /> : 'Save Profile'}
+          </Button>
         </div>
       </main>
     </div>

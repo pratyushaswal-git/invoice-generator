@@ -1,4 +1,7 @@
-const SEED_PROFILE = {
+import { collection, getCountFromServer, writeBatch, doc, setDoc } from 'firebase/firestore'
+import { db } from './firebase.js'
+
+export const SEED_PROFILE = {
   logo:    { value: null,                       visible: true },
   name:    { value: 'Meridian Creative Co.',    visible: true },
   tagline: { value: 'Design & Strategy Studio', visible: true },
@@ -11,7 +14,6 @@ const SEED_PROFILE = {
 
 const SEED_INVOICES = [
   {
-    id:            'inv-seed-1',
     invoiceNumber: 'INV-001',
     clientName:    'NexaSync Technologies Pvt. Ltd.',
     status:        'paid',
@@ -60,7 +62,6 @@ const SEED_INVOICES = [
     },
   },
   {
-    id:            'inv-seed-2',
     invoiceNumber: 'INV-002',
     clientName:    'Vertex Solutions LLP',
     status:        'unpaid',
@@ -107,9 +108,29 @@ const SEED_INVOICES = [
   },
 ]
 
-export function seedIfNeeded() {
-  if (localStorage.getItem('demo_seeded')) return
-  localStorage.setItem('profile_1',   JSON.stringify(SEED_PROFILE))
-  localStorage.setItem('invoices_1',  JSON.stringify(SEED_INVOICES))
-  localStorage.setItem('demo_seeded', 'true')
+// Seed a user's Firestore tree with sample profile + invoices, but only if they
+// have no invoices yet (idempotent). Called after signup / demo auto-provision.
+export async function seedForUser(uid) {
+  const invoicesCol = collection(db, 'users', uid, 'invoices')
+  const countSnap = await getCountFromServer(invoicesCol)
+  if (countSnap.data().count > 0) return
+
+  // Profile doc
+  await setDoc(
+    doc(db, 'users', uid),
+    { profile: SEED_PROFILE, createdAt: new Date().toISOString() },
+    { merge: true },
+  )
+
+  // Invoices (batched)
+  const batch = writeBatch(db)
+  SEED_INVOICES.forEach((inv) => {
+    batch.set(doc(invoicesCol), inv)
+  })
+  await batch.commit()
+
+  // Signal the dashboard that data was just seeded, so it can retry its first
+  // query while Firestore's ordered-query index catches up to these writes
+  // (newly-created collections have a brief read-after-write propagation lag).
+  try { sessionStorage.setItem('just_seeded', '1') } catch (_) { /* ignore */ }
 }

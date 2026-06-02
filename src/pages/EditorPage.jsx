@@ -7,11 +7,14 @@ import { getInvoice, createInvoice, updateInvoice, getNextInvoiceNumber } from '
 import { initialState } from '../state/initialState.js'
 import NavHeader from '../components/NavHeader.jsx'
 import AppShell from '../components/AppShell.jsx'
+import Loader from '../components/ui/Loader.jsx'
 
-function buildNewInvoiceState(userId) {
-  const profile  = getProfile(userId)
-  const nextNum  = getNextInvoiceNumber(userId)
-  const today    = new Date().toISOString().split('T')[0]
+async function buildNewInvoiceState(userId) {
+  const [profile, nextNum] = await Promise.all([
+    getProfile(userId),
+    getNextInvoiceNumber(userId),
+  ])
+  const today = new Date().toISOString().split('T')[0]
 
   return {
     ...initialState,
@@ -30,17 +33,25 @@ export default function EditorPage() {
 
   const urlId = new URLSearchParams(window.location.search).get('id') || null
 
-  // Compute initial invoice state once
-  const [initialInvoice] = useState(() => {
-    if (urlId) {
-      const record = getInvoice(session.userId, urlId)
-      return record ? record.data : buildNewInvoiceState(session.userId)
-    }
-    return buildNewInvoiceState(session.userId)
-  })
-
+  const [initialInvoice, setInitialInvoice] = useState(null)
   const [currentId, setCurrentId] = useState(urlId)
   const [savedFeedback, setSavedFeedback] = useState(false)
+
+  // Load the initial invoice state (existing record or a fresh one).
+  useEffect(() => {
+    let active = true
+    ;(async () => {
+      let state
+      if (urlId) {
+        const record = await getInvoice(session.userId, urlId)
+        state = record ? record.data : await buildNewInvoiceState(session.userId)
+      } else {
+        state = await buildNewInvoiceState(session.userId)
+      }
+      if (active) setInitialInvoice(state)
+    })()
+    return () => { active = false }
+  }, [])
 
   // Wire up beforeprint / afterprint so the invoice moves to body for printing
   useEffect(() => {
@@ -81,12 +92,12 @@ export default function EditorPage() {
     setTimeout(() => setSavedFeedback(false), 2000)
   }
 
-  const handleSave = (invoiceState) => {
+  const handleSave = async (invoiceState) => {
     if (currentId) {
-      updateInvoice(session.userId, currentId, invoiceState)
+      await updateInvoice(session.userId, currentId, invoiceState)
       showSavedFeedback()
     } else {
-      const newId = createInvoice(session.userId, invoiceState)
+      const newId = await createInvoice(session.userId, invoiceState)
       setCurrentId(newId)
       navigate(`/editor?id=${newId}`, { replace: true })
       showSavedFeedback()
@@ -97,9 +108,13 @@ export default function EditorPage() {
     <div class="min-h-screen flex flex-col">
       <NavHeader backToDashboard />
       <div class="flex-1">
-        <InvoiceProvider initialInvoice={initialInvoice}>
-          <AppShell onSave={handleSave} savedFeedback={savedFeedback} />
-        </InvoiceProvider>
+        {initialInvoice ? (
+          <InvoiceProvider initialInvoice={initialInvoice}>
+            <AppShell onSave={handleSave} savedFeedback={savedFeedback} />
+          </InvoiceProvider>
+        ) : (
+          <Loader label="Loading invoice…" />
+        )}
       </div>
     </div>
   )

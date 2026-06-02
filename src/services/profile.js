@@ -1,8 +1,11 @@
-export function getProfile(userId) {
-  const raw = localStorage.getItem(`profile_${userId}`)
-  return raw ? JSON.parse(raw) : null
+import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { db } from './firebase.js'
+
+export async function getProfile(uid) {
+  const snap = await getDoc(doc(db, 'users', uid))
+  return snap.exists() ? (snap.data().profile ?? null) : null
 }
 
-export function saveProfile(userId, profileData) {
-  localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData))
+export async function saveProfile(uid, profileData) {
+  await setDoc(doc(db, 'users', uid), { profile: profileData }, { merge: true })
 }

@@ -1,25 +1,38 @@
 import { createContext } from 'preact'
-import { useContext, useState, useCallback } from 'preact/hooks'
-import { login as authLogin, logout as authLogout, getSession } from '../services/auth'
+import { useContext, useState, useEffect, useCallback } from 'preact/hooks'
+import {
+  login as authLogin,
+  signup as authSignup,
+  logout as authLogout,
+  onAuthChange,
+} from '../services/auth'
 
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(() => getSession())
+  const [session, setSession] = useState(null)
+  const [authLoading, setAuthLoading] = useState(true)
 
-  const login = useCallback((email, password) => {
-    const result = authLogin(email, password)
-    if (result.success) setSession({ userId: result.userId })
-    return result
+  // Subscribe to Firebase auth state. Fires once on load (resolving authLoading)
+  // and again on every login/logout.
+  useEffect(() => {
+    const unsub = onAuthChange((s) => {
+      setSession(s)
+      setAuthLoading(false)
+    })
+    return unsub
   }, [])
 
-  const logout = useCallback(() => {
-    authLogout()
-    setSession(null)
-  }, [])
+  // login/signup return { success, userId, error }. The onAuthChange listener
+  // updates `session`, so we don't set it here.
+  const login = useCallback((email, password) => authLogin(email, password), [])
+  const signup = useCallback((email, password) => authSignup(email, password), [])
+  const logout = useCallback(() => authLogout(), [])
 
   return (
-    <AuthContext.Provider value={{ session, login, logout, isLoggedIn: !!session }}>
+    <AuthContext.Provider
+      value={{ session, login, signup, logout, isLoggedIn: !!session, authLoading }}
+    >
       {children}
     </AuthContext.Provider>
   )

@@ -4,9 +4,11 @@ import LoginPage from './pages/LoginPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import EditorPage from './pages/EditorPage.jsx'
+import Loader from './components/ui/Loader.jsx'
 
 function ProtectedRoute({ component: Component }) {
-  const { isLoggedIn } = useAuth()
+  const { isLoggedIn, authLoading } = useAuth()
+  if (authLoading) return <Loader fullscreen />
   if (!isLoggedIn) return <Redirect to="/login" />
   return <Component />
 }

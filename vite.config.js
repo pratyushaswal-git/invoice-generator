@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          'firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
           'template-minimal': ['./src/templates/minimal/Minimal.jsx'],
           'template-fresh':   ['./src/templates/fresh/Fresh.jsx'],
           'template-dark':    ['./src/templates/dark/Dark.jsx'],

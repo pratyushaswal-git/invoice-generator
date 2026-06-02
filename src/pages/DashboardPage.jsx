@@ -6,6 +6,7 @@ import NavHeader from '../components/NavHeader.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
 import Badge from '../components/ui/Badge.jsx'
+import Loader from '../components/ui/Loader.jsx'
 import { PlusIcon, FileTextIcon } from '../components/ui/icons.jsx'
 
 const VIEW_STORAGE_KEY = 'dashboard_view'
@@ -193,20 +194,32 @@ export default function DashboardPage() {
   const { session } = useAuth()
   const [, navigate] = useLocation()
   const [invoices, setInvoices] = useState([])
+  const [loading, setLoading] = useState(true)
   const [view, setView] = useState(() => {
     const stored = localStorage.getItem(VIEW_STORAGE_KEY)
     return stored === 'card' ? 'card' : 'table'
   })
 
-  const loadInvoices = () => {
-    setInvoices(listInvoices(session.userId))
+  const loadInvoices = async () => {
+    let list = await listInvoices(session.userId)
+    // Just after signup/seed, the ordered query can briefly lag the writes.
+    // Retry a few times (only in that flagged case) until the seeds appear.
+    if (list.length === 0 && sessionStorage.getItem('just_seeded')) {
+      for (let i = 0; i < 4 && list.length === 0; i++) {
+        await new Promise((r) => setTimeout(r, 800))
+        list = await listInvoices(session.userId)
+      }
+    }
+    sessionStorage.removeItem('just_seeded')
+    setInvoices(list)
+    setLoading(false)
   }
 
   useEffect(() => { loadInvoices() }, [])
 
-  const handleDelete = (id) => {
-    deleteInvoice(session.userId, id)
-    loadInvoices()
+  const handleDelete = async (id) => {
+    await deleteInvoice(session.userId, id)
+    await loadInvoices()
   }
 
   const handleOpen = (id) => {
@@ -241,7 +254,9 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {invoices.length === 0 ? (
+        {loading ? (
+          <Loader label="Loading your invoices…" />
+        ) : invoices.length === 0 ? (
           <EmptyState onCreate={() => navigate('/editor')} />
         ) : view === 'table' ? (
           <TableView invoices={invoices} onDelete={handleDelete} onOpen={handleOpen} />

@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "firebase": "^12.14.0",
     "preact": "^10.19.3",
     "wouter": "^2.12.1"
   },
