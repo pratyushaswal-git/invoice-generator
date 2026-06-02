@@ -5,11 +5,16 @@
   width: 100%;
   min-height: 297mm;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ── Card ── */
 .dark-invoice .drk-card {
   overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ── Header ── */
@@ -242,7 +247,7 @@
 /* ── Footer ── */
 .dark-invoice .drk-footer {
   background: #0f1117;
-  margin-top: 20px;
+  margin-top: auto;
   padding: 20px 36px;
   border-top: 1px solid #2a2d35;
   display: grid;

@@ -14,6 +14,8 @@
   overflow: hidden;
   border-left: 4px solid #3d7a6e;
   min-height: 297mm;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ── Header ── */
@@ -259,7 +261,7 @@
 /* ── Footer ── */
 .fresh-invoice .fre-footer {
   background: #f9fafb;
-  margin-top: 20px;
+  margin-top: auto;
   padding: 20px 32px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));

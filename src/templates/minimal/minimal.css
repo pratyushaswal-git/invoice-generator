@@ -6,6 +6,8 @@
   min-height: 297mm;
   box-sizing: border-box;
   padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ── Header ── */
@@ -221,6 +223,7 @@
 .minimal-invoice .min-footer {
   border-top: 1px solid #000;
   padding-top: 16px;
+  margin-top: auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 20px;
