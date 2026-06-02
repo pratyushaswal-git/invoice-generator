@@ -3,6 +3,10 @@ import { useLocation } from 'wouter/preact'
 import { useAuth } from '../context/AuthContext.jsx'
 import { listInvoices, deleteInvoice } from '../services/invoices.js'
 import NavHeader from '../components/NavHeader.jsx'
+import Button from '../components/ui/Button.jsx'
+import Card from '../components/ui/Card.jsx'
+import Badge from '../components/ui/Badge.jsx'
+import { PlusIcon, FileTextIcon } from '../components/ui/icons.jsx'
 
 const VIEW_STORAGE_KEY = 'dashboard_view'
 
@@ -13,14 +17,9 @@ function formatDate(iso) {
 }
 
 function StatusBadge({ status }) {
-  const paid = status === 'paid'
-  return (
-    <span class={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-      paid ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'
-    }`}>
-      {paid ? 'Paid' : 'Unpaid'}
-    </span>
-  )
+  return status === 'paid'
+    ? <Badge tone="success">Paid</Badge>
+    : <Badge tone="warning">Unpaid</Badge>
 }
 
 /* ─── Card view ─────────────────────────────────────────── */
@@ -29,9 +28,9 @@ function InvoiceCard({ inv, onDelete, onOpen }) {
   const [confirming, setConfirming] = useState(false)
 
   return (
-    <div class="bg-white rounded-xl border border-gray-200 p-5 flex flex-col gap-3 hover:border-gray-300 transition-colors">
+    <Card hover class="p-5 flex flex-col gap-3">
       <div class="flex items-start justify-between gap-2">
-        <span class="text-base font-bold text-gray-900">{inv.invoiceNumber}</span>
+        <span class="text-base font-bold text-gray-900 tracking-tight">{inv.invoiceNumber}</span>
         <StatusBadge status={inv.status} />
       </div>
       <div>
@@ -39,38 +38,18 @@ function InvoiceCard({ inv, onDelete, onOpen }) {
         <p class="text-xs text-gray-400 mt-1">Updated {formatDate(inv.updatedAt)}</p>
       </div>
       <div class="flex items-center gap-2 mt-1">
-        <button
-          onClick={onOpen}
-          class="flex-1 py-2 px-3 text-sm font-medium bg-gray-900 text-white rounded-lg hover:bg-black transition-colors"
-        >
-          Open
-        </button>
+        <Button onClick={onOpen} size="sm" class="flex-1">Open</Button>
         {confirming ? (
           <div class="flex items-center gap-1.5">
-            <span class="text-xs text-gray-600">Sure?</span>
-            <button
-              onClick={() => { onDelete(); setConfirming(false) }}
-              class="py-1.5 px-2.5 text-xs font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-            >
-              Yes
-            </button>
-            <button
-              onClick={() => setConfirming(false)}
-              class="py-1.5 px-2.5 text-xs font-medium bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
-            >
-              No
-            </button>
+            <span class="text-xs text-gray-500">Sure?</span>
+            <Button variant="danger" size="sm" onClick={() => { onDelete(); setConfirming(false) }}>Yes</Button>
+            <Button variant="ghost" size="sm" onClick={() => setConfirming(false)}>No</Button>
           </div>
         ) : (
-          <button
-            onClick={() => setConfirming(true)}
-            class="py-2 px-3 text-sm font-medium text-gray-500 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
-          >
-            Delete
-          </button>
+          <Button variant="secondary" size="sm" onClick={() => setConfirming(true)}>Delete</Button>
         )}
       </div>
-    </div>
+    </Card>
   )
 }
 
@@ -95,50 +74,30 @@ function InvoiceRow({ inv, onDelete, onOpen }) {
   const [confirming, setConfirming] = useState(false)
 
   return (
-    <tr class="border-t border-gray-100 hover:bg-gray-50 transition-colors">
-      <td class="px-4 py-3 text-sm font-semibold text-gray-900 whitespace-nowrap">
+    <tr class="border-t border-gray-100 hover:bg-brand-50/40 transition-colors">
+      <td class="px-4 py-3.5 text-sm font-semibold text-gray-900 whitespace-nowrap">
         {inv.invoiceNumber}
       </td>
-      <td class="px-4 py-3 text-sm text-gray-700">
+      <td class="px-4 py-3.5 text-sm text-gray-700">
         {inv.clientName}
       </td>
-      <td class="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">
+      <td class="px-4 py-3.5 text-xs text-gray-500 whitespace-nowrap">
         {formatDate(inv.updatedAt)}
       </td>
-      <td class="px-4 py-3">
+      <td class="px-4 py-3.5">
         <StatusBadge status={inv.status} />
       </td>
-      <td class="px-4 py-3 text-right whitespace-nowrap">
+      <td class="px-4 py-3.5 text-right whitespace-nowrap">
         {confirming ? (
           <span class="inline-flex items-center gap-1.5">
-            <span class="text-xs text-gray-600">Sure?</span>
-            <button
-              onClick={() => { onDelete(); setConfirming(false) }}
-              class="py-1 px-2 text-xs font-medium bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
-            >
-              Yes
-            </button>
-            <button
-              onClick={() => setConfirming(false)}
-              class="py-1 px-2 text-xs font-medium bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
-            >
-              No
-            </button>
+            <span class="text-xs text-gray-500">Sure?</span>
+            <Button variant="danger" size="sm" onClick={() => { onDelete(); setConfirming(false) }}>Yes</Button>
+            <Button variant="ghost" size="sm" onClick={() => setConfirming(false)}>No</Button>
           </span>
         ) : (
           <span class="inline-flex items-center gap-2">
-            <button
-              onClick={onOpen}
-              class="py-1.5 px-3 text-xs font-medium bg-gray-900 text-white rounded-md hover:bg-black transition-colors"
-            >
-              Open
-            </button>
-            <button
-              onClick={() => setConfirming(true)}
-              class="py-1.5 px-3 text-xs font-medium text-gray-500 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
-            >
-              Delete
-            </button>
+            <Button size="sm" onClick={onOpen}>Open</Button>
+            <Button variant="secondary" size="sm" onClick={() => setConfirming(true)}>Delete</Button>
           </span>
         )}
       </td>
@@ -148,16 +107,16 @@ function InvoiceRow({ inv, onDelete, onOpen }) {
 
 function TableView({ invoices, onDelete, onOpen }) {
   return (
-    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+    <Card class="overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full">
-          <thead class="bg-gray-50">
+          <thead class="bg-gray-50/80">
             <tr>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Invoice</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Client</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Updated</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-              <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+              <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Invoice</th>
+              <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Client</th>
+              <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Updated</th>
+              <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+              <th class="px-4 py-3 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -172,7 +131,7 @@ function TableView({ invoices, onDelete, onOpen }) {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   )
 }
 
@@ -183,9 +142,9 @@ function ViewToggle({ view, onChange }) {
     <button
       onClick={() => onChange(key)}
       title={`${label} view`}
-      class={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${
+      class={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition ${
         view === key
-          ? 'bg-white text-gray-900 shadow-sm'
+          ? 'bg-white text-brand-700 shadow-sm'
           : 'text-gray-500 hover:text-gray-800'
       }`}
     >
@@ -213,24 +172,18 @@ function ViewToggle({ view, onChange }) {
 
 function EmptyState({ onCreate }) {
   return (
-    <div class="flex flex-col items-center justify-center py-24 text-center">
-      <div class="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center mb-4">
-        <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
+    <Card class="flex flex-col items-center justify-center py-20 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-brand-50 flex items-center justify-center mb-4 text-brand-500">
+        <FileTextIcon size={28} />
       </div>
       <h3 class="text-base font-semibold text-gray-900">No invoices yet</h3>
       <p class="text-sm text-gray-500 mt-1 max-w-xs">
         Create your first invoice and it will appear here.
       </p>
-      <button
-        onClick={onCreate}
-        class="mt-5 py-2.5 px-5 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-black transition-colors"
-      >
-        + Create Invoice
-      </button>
-    </div>
+      <Button onClick={onCreate} size="lg" class="mt-5">
+        <PlusIcon size={16} /> Create Invoice
+      </Button>
+    </Card>
   )
 }
 
@@ -269,18 +222,22 @@ export default function DashboardPage() {
     <div class="min-h-screen bg-gray-50">
       <NavHeader />
       <main class="max-w-6xl mx-auto px-4 py-8">
-        <div class="flex items-center justify-between mb-6 gap-3">
-          <h1 class="text-xl font-bold text-gray-900">Your Invoices</h1>
+        <div class="flex items-end justify-between mb-6 gap-3">
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Invoices</h1>
+            <p class="text-sm text-gray-500 mt-0.5">
+              {invoices.length > 0
+                ? `${invoices.length} invoice${invoices.length === 1 ? '' : 's'}`
+                : 'Manage and create your invoices'}
+            </p>
+          </div>
           <div class="flex items-center gap-3">
             {invoices.length > 0 && (
               <ViewToggle view={view} onChange={handleViewChange} />
             )}
-            <button
-              onClick={() => navigate('/editor')}
-              class="py-2 px-4 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-black transition-colors whitespace-nowrap"
-            >
-              + New Invoice
-            </button>
+            <Button onClick={() => navigate('/editor')} class="whitespace-nowrap">
+              <PlusIcon size={16} /> New Invoice
+            </Button>
           </div>
         </div>
 

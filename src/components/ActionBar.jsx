@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks'
 import { useInvoice } from '../context/InvoiceContext.jsx'
+import Button from './ui/Button.jsx'
+import { PaletteIcon, DownloadIcon, CheckIcon } from './ui/icons.jsx'
 
 const TEMPLATES = [
   { key: 'minimal', name: 'Clean',   accent: '#1a1a1a' },
@@ -22,19 +24,19 @@ export default function ActionBar({ pickerUp = false, onSave, savedFeedback = fa
 
       {/* Inline template picker */}
       {open && (
-        <div class={`absolute ${pickerUp ? 'bottom-full mb-2' : 'top-full mt-2'} left-0 z-30 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-wrap gap-1.5`}>
+        <div class={`absolute ${pickerUp ? 'bottom-full mb-2' : 'top-full mt-2'} left-0 z-30 bg-white border border-gray-200 rounded-xl shadow-popover p-2 flex flex-wrap gap-1.5 animate-fade-in`}>
           {TEMPLATES.map(t => (
             <button
               key={t.key}
               onClick={() => select(t.key)}
-              class={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+              class={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition ${
                 invoice.template === t.key
-                  ? 'bg-gray-900 text-white'
+                  ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200'
                   : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
               }`}
             >
               <span
-                class="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                class="w-2.5 h-2.5 rounded-full flex-shrink-0 ring-1 ring-black/5"
                 style={{ background: t.accent }}
               />
               {t.name}
@@ -43,40 +45,31 @@ export default function ActionBar({ pickerUp = false, onSave, savedFeedback = fa
         </div>
       )}
 
-      <button
+      <Button
+        variant="secondary"
         onClick={() => setOpen(v => !v)}
-        class="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-colors flex-shrink-0"
+        class="flex-shrink-0"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
-          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
-          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
-          <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
-        </svg>
+        <PaletteIcon size={15} />
         {open ? 'Close' : 'Change design'}
-      </button>
+      </Button>
 
       <div class="flex items-center gap-2 flex-shrink-0">
         {onSave && (
           <>
             {savedFeedback && (
-              <span class="text-xs text-green-600 font-medium">Saved ✓</span>
+              <span class="inline-flex items-center gap-1 text-xs text-green-600 font-medium">
+                <CheckIcon size={14} /> Saved
+              </span>
             )}
-            <button
-              onClick={() => onSave(invoice)}
-              class="px-4 py-2 text-sm font-semibold bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-            >
+            <Button variant="secondary" onClick={() => onSave(invoice)}>
               Save
-            </button>
+            </Button>
           </>
         )}
-        <button
-          onClick={() => window.print()}
-          class="px-4 py-2 text-sm font-semibold bg-gray-900 text-white rounded-lg hover:bg-black transition-colors"
-        >
-          Download PDF
-        </button>
+        <Button onClick={() => window.print()}>
+          <DownloadIcon size={15} /> Download PDF
+        </Button>
       </div>
 
     </div>

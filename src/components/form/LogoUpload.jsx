@@ -1,5 +1,7 @@
 import { useRef } from 'preact/hooks'
 import { useInvoice } from '../../context/InvoiceContext.jsx'
+import { ImageIcon } from '../ui/icons.jsx'
+import { labelClass } from '../ui/ui.js'
 
 export default function LogoUpload() {
   const { invoice, setField, toggleVisible } = useInvoice()
@@ -21,43 +23,39 @@ export default function LogoUpload() {
 
   return (
     <div class="py-2 mb-1">
-      <label class="block text-xs text-gray-500 mb-2">Logo</label>
+      <label class={labelClass}>Logo</label>
 
       {logo.value ? (
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-4">
           <img
             src={logo.value}
             alt="Logo preview"
-            class="h-12 w-auto max-w-[120px] object-contain rounded border border-gray-200 p-1"
+            class="h-14 w-auto max-w-[130px] object-contain rounded-lg border border-gray-200 p-1.5 bg-white"
           />
-          <div class="flex flex-col gap-1">
+          <div class="flex flex-col gap-1.5">
             <button
               onClick={handleRemove}
-              class="text-xs text-red-500 hover:text-red-700 transition-colors"
+              class="text-xs font-medium text-red-500 hover:text-red-700 transition-colors text-left"
             >
               Remove
             </button>
             <button
               onClick={() => toggleVisible('business', 'logo')}
-              class="text-xs text-gray-500 hover:text-gray-700 transition-colors"
+              class="text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors text-left"
             >
               {logo.visible ? 'Hide from invoice' : 'Show on invoice'}
             </button>
           </div>
         </div>
       ) : (
-        <div>
-          <button
-            onClick={() => inputRef.current?.click()}
-            class="flex items-center gap-2 px-3 py-2 text-sm border border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
-            </svg>
-            Upload logo
-          </button>
-          <p class="text-xs text-gray-400 mt-1">Recommended: under 500KB</p>
-        </div>
+        <button
+          onClick={() => inputRef.current?.click()}
+          class="group flex flex-col items-center justify-center gap-1.5 w-full py-5 text-sm border-2 border-dashed border-gray-200 rounded-xl text-gray-400 hover:border-brand-300 hover:text-brand-500 hover:bg-brand-50/40 transition-colors"
+        >
+          <ImageIcon size={20} />
+          <span class="font-medium">Upload logo</span>
+          <span class="text-xs text-gray-400">Recommended: under 500KB</span>
+        </button>
       )}
 
       <input

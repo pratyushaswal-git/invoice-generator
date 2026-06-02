@@ -1,4 +1,6 @@
 import { useInvoice } from '../context/InvoiceContext.jsx'
+import Button from './ui/Button.jsx'
+import { LogoMark } from './ui/icons.jsx'
 
 const templates = [
   {
@@ -191,17 +193,22 @@ export default function TemplateSelector({ onSelect }) {
   }
 
   return (
-    <div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
-      <div class="mb-10 text-center">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Invoice Generator</h1>
+    <div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[44rem] h-[44rem] bg-brand-100/40 rounded-full blur-3xl" />
+
+      <div class="mb-10 text-center relative">
+        <div class="inline-flex mx-auto mb-4">
+          <LogoMark size={48} />
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2 tracking-tight">Create an invoice</h1>
         <p class="text-gray-500 text-base">Choose a design to get started</p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 w-full max-w-4xl">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 w-full max-w-4xl relative">
         {templates.map(({ key, name, description, thumbnail }) => (
           <div
             key={key}
-            class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md hover:border-gray-400 transition-all cursor-pointer group flex flex-col"
+            class="bg-white rounded-xl2 border border-gray-200 overflow-hidden shadow-card hover:shadow-card-hover hover:border-brand-300 hover:-translate-y-1 transition duration-200 cursor-pointer group flex flex-col ring-1 ring-transparent hover:ring-brand-200"
             onClick={() => handleSelect(key)}
           >
             <div class="h-40 overflow-hidden border-b border-gray-100">
@@ -210,12 +217,13 @@ export default function TemplateSelector({ onSelect }) {
             <div class="p-4 flex flex-col flex-1">
               <div class="font-semibold text-gray-900 text-sm mb-1">{name}</div>
               <div class="text-gray-500 text-xs leading-snug flex-1">{description}</div>
-              <button
-                class="mt-3 w-full py-1.5 px-3 text-xs font-medium rounded-lg bg-gray-900 text-white group-hover:bg-black transition-colors"
+              <Button
+                size="sm"
+                class="mt-3 w-full"
                 onClick={(e) => { e.stopPropagation(); handleSelect(key) }}
               >
                 Use this
-              </button>
+              </Button>
             </div>
           </div>
         ))}

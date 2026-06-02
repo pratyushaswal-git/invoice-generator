@@ -1,4 +1,6 @@
 import { useInvoice } from '../../context/InvoiceContext.jsx'
+import { inputClassSm, sectionHeadingClass } from '../ui/ui.js'
+import { XIcon, PlusIcon } from '../ui/icons.jsx'
 
 export default function TaxRowsSection() {
   const { invoice, setTaxRow, addTaxRow, removeTaxRow } = useInvoice()
@@ -7,7 +9,7 @@ export default function TaxRowsSection() {
 
   return (
     <section class="mb-6">
-      <h2 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Tax &amp; charges</h2>
+      <h2 class={sectionHeadingClass + ' mb-3'}>Tax &amp; charges</h2>
 
       {taxRows.length > 0 && (
         <div class="space-y-2 mb-3">
@@ -26,30 +28,32 @@ export default function TaxRowsSection() {
                 value={row.label}
                 onInput={(e) => setTaxRow(row.id, 'label', e.target.value)}
                 placeholder="e.g. GST @ 18%"
-                class="text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-300 placeholder:text-gray-300 w-full"
+                class={inputClassSm}
               />
               <input
                 type="number"
                 value={row.value}
                 onInput={(e) => setTaxRow(row.id, 'value', e.target.value)}
                 placeholder="0"
-                class="text-sm text-right border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-300 placeholder:text-gray-300 w-full"
+                class={inputClassSm + ' text-right'}
               />
               <button
                 onClick={() => setTaxRow(row.id, 'type', row.type === 'percent' ? 'fixed' : 'percent')}
                 title={row.type === 'percent' ? 'Switch to fixed amount' : 'Switch to percentage'}
-                class="text-xs font-semibold border border-gray-200 rounded-lg py-1.5 w-full hover:border-gray-400 hover:bg-gray-50 transition-colors tabular-nums"
+                class={`text-xs font-semibold border rounded-lg py-1.5 w-full transition tabular-nums ${
+                  row.type === 'percent'
+                    ? 'border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100'
+                    : 'border-gray-200 text-gray-600 hover:border-gray-400 hover:bg-gray-50'
+                }`}
               >
                 {row.type === 'percent' ? '%' : currency}
               </button>
               <button
                 onClick={() => removeTaxRow(row.id)}
                 title="Remove"
-                class="text-gray-300 hover:text-red-400 transition-colors"
+                class="text-gray-300 hover:text-red-500 transition-colors"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-                </svg>
+                <XIcon size={14} />
               </button>
             </div>
           ))}
@@ -58,11 +62,9 @@ export default function TaxRowsSection() {
 
       <button
         onClick={addTaxRow}
-        class="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors"
+        class="flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-        </svg>
+        <PlusIcon size={14} />
         Add tax / charge
       </button>
     </section>

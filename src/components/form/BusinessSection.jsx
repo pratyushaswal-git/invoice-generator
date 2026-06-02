@@ -1,6 +1,7 @@
 import { useInvoice } from '../../context/InvoiceContext.jsx'
 import FieldRow from './FieldRow.jsx'
 import LogoUpload from './LogoUpload.jsx'
+import { sectionHeadingClass } from '../ui/ui.js'
 
 export default function BusinessSection() {
   const { invoice, setField, toggleVisible } = useInvoice()
@@ -8,7 +9,7 @@ export default function BusinessSection() {
 
   return (
     <section class="mb-6">
-      <h2 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Your business</h2>
+      <h2 class={sectionHeadingClass + ' mb-3'}>Your business</h2>
       <LogoUpload />
       <FieldRow label="Business name"   field={b.name}    onChange={v => setField('business','name',v)}    onToggle={() => toggleVisible('business','name')}    placeholder="Acme Studio" />
       <FieldRow label="Tagline"         field={b.tagline} onChange={v => setField('business','tagline',v)} onToggle={() => toggleVisible('business','tagline')} placeholder="Design & Development" />

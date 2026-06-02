@@ -1,5 +1,12 @@
 import { useInvoice } from '../../context/InvoiceContext.jsx'
 import { formatCurrency } from '../../utils/formatCurrency.js'
+import { sectionHeadingClass } from '../ui/ui.js'
+import { XIcon, PlusIcon } from '../ui/icons.jsx'
+
+const cellInput =
+  'text-sm bg-white border border-gray-200 rounded-md px-2 py-1.5 min-w-0 ' +
+  'placeholder:text-gray-300 transition-shadow ' +
+  'focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/25'
 
 export default function LineItemsSection() {
   const { invoice, setLineItem, addLineItem, removeLineItem } = useInvoice()
@@ -14,20 +21,20 @@ export default function LineItemsSection() {
 
   return (
     <section class="mb-6">
-      <h2 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Line items</h2>
+      <h2 class={sectionHeadingClass + ' mb-3'}>Line items</h2>
 
-      {/* Column headers */}
-      <div class="grid grid-cols-[1fr_52px_72px_76px_20px] gap-x-2 px-1 mb-1">
-        <span class="text-xs text-gray-400">Description</span>
-        <span class="text-xs text-gray-400 text-right">Qty</span>
-        <span class="text-xs text-gray-400 text-right">Rate</span>
-        <span class="text-xs text-gray-400 text-right">Amount</span>
-        <span />
-      </div>
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        {/* Column headers */}
+        <div class="grid grid-cols-[1fr_52px_72px_76px_20px] gap-x-2 px-3 py-2 bg-gray-50/80 border-b border-gray-200">
+          <span class="text-[11px] font-medium uppercase tracking-wide text-gray-400">Description</span>
+          <span class="text-[11px] font-medium uppercase tracking-wide text-gray-400 text-right">Qty</span>
+          <span class="text-[11px] font-medium uppercase tracking-wide text-gray-400 text-right">Rate</span>
+          <span class="text-[11px] font-medium uppercase tracking-wide text-gray-400 text-right">Amount</span>
+          <span />
+        </div>
 
-      <div class="border border-gray-100 rounded-lg overflow-hidden">
         {lineItems.map((item, idx) => (
-          <div key={item.id} class={`px-2 py-2 ${idx < lineItems.length - 1 ? 'border-b border-gray-100' : ''}`}>
+          <div key={item.id} class={`px-3 py-2.5 ${idx < lineItems.length - 1 ? 'border-b border-gray-100' : ''}`}>
             {/* Main row: description | qty | rate | amount | delete */}
             <div class="grid grid-cols-[1fr_52px_72px_76px_20px] gap-x-2 items-center">
               <input
@@ -35,14 +42,14 @@ export default function LineItemsSection() {
                 value={item.description}
                 onInput={(e) => setLineItem(item.id, 'description', e.target.value)}
                 placeholder="Item or service description"
-                class="text-sm bg-white border border-gray-200 rounded px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-300 placeholder:text-gray-300 min-w-0"
+                class={cellInput}
               />
               <input
                 type="number"
                 value={item.qty}
                 min="0"
                 onInput={(e) => setLineItem(item.id, 'qty', e.target.value)}
-                class="text-sm text-right bg-white border border-gray-200 rounded px-1.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-300 w-full"
+                class={cellInput + ' text-right w-full'}
               />
               <input
                 type="number"
@@ -50,20 +57,18 @@ export default function LineItemsSection() {
                 min="0"
                 placeholder="0"
                 onInput={(e) => setLineItem(item.id, 'rate', e.target.value)}
-                class="text-sm text-right bg-white border border-gray-200 rounded px-1.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-300 placeholder:text-gray-300 w-full"
+                class={cellInput + ' text-right w-full'}
               />
-              <span class="text-sm text-right text-gray-600 tabular-nums pr-0.5">
+              <span class="text-sm font-medium text-right text-gray-700 tabular-nums pr-0.5">
                 {formatCurrency(getAmount(item), currency)}
               </span>
               <button
                 onClick={() => removeLineItem(item.id)}
                 disabled={lineItems.length <= 1}
                 title="Remove row"
-                class="text-gray-300 hover:text-red-400 disabled:opacity-0 disabled:pointer-events-none transition-colors"
+                class="text-gray-300 hover:text-red-500 disabled:opacity-0 disabled:pointer-events-none transition-colors"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-                </svg>
+                <XIcon size={14} />
               </button>
             </div>
             {/* Note row — subtle, below description */}
@@ -82,11 +87,9 @@ export default function LineItemsSection() {
 
       <button
         onClick={addLineItem}
-        class="mt-3 flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors"
+        class="mt-3 flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-        </svg>
+        <PlusIcon size={14} />
         Add row
       </button>
     </section>

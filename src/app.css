@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    @apply font-sans text-gray-800 antialiased;
+  }
+}
+
 @media print {
   body.is-printing > *:not(#invoice-print-target) {
     display: none !important;

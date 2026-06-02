@@ -1,27 +1,26 @@
 import { useState } from 'preact/hooks'
 import { Link, useLocation } from 'wouter/preact'
 import { useAuth } from '../context/AuthContext.jsx'
+import { LogoMark, ArrowLeftIcon } from './ui/icons.jsx'
+import ConfirmDialog from './ui/ConfirmDialog.jsx'
 
 export default function NavHeader({ backToDashboard = false }) {
   const { logout } = useAuth()
   const [location] = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [confirmLogout, setConfirmLogout] = useState(false)
 
   const isActive = (path) => location === path
 
-  const handleLogout = () => {
-    if (window.confirm('Log out of your account?')) {
-      logout()
-    }
-  }
+  const handleLogout = () => setConfirmLogout(true)
 
   const navLink = (href, label) => (
     <Link
       href={href}
-      class={`text-sm font-medium transition-colors ${
+      class={`text-sm font-medium px-3 py-1.5 rounded-lg transition-colors ${
         isActive(href)
-          ? 'text-gray-900 underline underline-offset-4'
-          : 'text-gray-500 hover:text-gray-900'
+          ? 'text-brand-700 bg-brand-50'
+          : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
       }`}
     >
       {label}
@@ -36,17 +35,15 @@ export default function NavHeader({ backToDashboard = false }) {
           {backToDashboard ? (
             <Link
               href="/dashboard"
-              class="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+              class="flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
             >
-              <span class="text-base leading-none">←</span>
+              <ArrowLeftIcon size={16} />
               <span>Dashboard</span>
             </Link>
           ) : (
-            <Link href="/dashboard" class="flex items-center gap-2 group">
-              <span class="w-7 h-7 rounded-lg bg-gray-900 flex items-center justify-center text-white text-xs font-bold">
-                IV
-              </span>
-              <span class="font-semibold text-gray-900 text-sm hidden sm:block">
+            <Link href="/dashboard" class="flex items-center gap-2.5 group">
+              <LogoMark size={30} class="shrink-0" />
+              <span class="font-semibold text-gray-900 text-sm tracking-tight hidden sm:block">
                 Invoice Generator
               </span>
             </Link>
@@ -54,12 +51,13 @@ export default function NavHeader({ backToDashboard = false }) {
         </div>
 
         {/* Desktop nav */}
-        <nav class="hidden sm:flex items-center gap-6">
+        <nav class="hidden sm:flex items-center gap-1">
           {navLink('/dashboard', 'Dashboard')}
           {navLink('/profile', 'Profile')}
+          <div class="w-px h-5 bg-gray-200 mx-2" />
           <button
             onClick={handleLogout}
-            class="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
+            class="text-sm font-medium text-gray-500 hover:text-gray-900 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
           >
             Logout
           </button>
@@ -71,37 +69,46 @@ export default function NavHeader({ backToDashboard = false }) {
           onClick={() => setMenuOpen(v => !v)}
           aria-label="Toggle menu"
         >
-          <span class="block w-5 h-0.5 bg-gray-700 mb-1" />
-          <span class="block w-5 h-0.5 bg-gray-700 mb-1" />
-          <span class="block w-5 h-0.5 bg-gray-700" />
+          <span class="block w-5 h-0.5 bg-gray-700 mb-1 rounded-full" />
+          <span class="block w-5 h-0.5 bg-gray-700 mb-1 rounded-full" />
+          <span class="block w-5 h-0.5 bg-gray-700 rounded-full" />
         </button>
       </div>
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div class="sm:hidden border-t border-gray-100 bg-white px-4 py-3 flex flex-col gap-3">
+        <div class="sm:hidden border-t border-gray-100 bg-white px-4 py-3 flex flex-col gap-1 animate-fade-in">
           <Link
             href="/dashboard"
             onClick={() => setMenuOpen(false)}
-            class={`text-sm font-medium ${isActive('/dashboard') ? 'text-gray-900' : 'text-gray-500'}`}
+            class={`text-sm font-medium px-3 py-2 rounded-lg ${isActive('/dashboard') ? 'text-brand-700 bg-brand-50' : 'text-gray-600 hover:bg-gray-100'}`}
           >
             Dashboard
           </Link>
           <Link
             href="/profile"
             onClick={() => setMenuOpen(false)}
-            class={`text-sm font-medium ${isActive('/profile') ? 'text-gray-900' : 'text-gray-500'}`}
+            class={`text-sm font-medium px-3 py-2 rounded-lg ${isActive('/profile') ? 'text-brand-700 bg-brand-50' : 'text-gray-600 hover:bg-gray-100'}`}
           >
             Profile
           </Link>
           <button
             onClick={() => { setMenuOpen(false); handleLogout() }}
-            class="text-sm font-medium text-gray-500 text-left"
+            class="text-sm font-medium text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-left"
           >
             Logout
           </button>
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmLogout}
+        title="Log out?"
+        message="You'll need to sign in again to access your invoices."
+        confirmLabel="Log out"
+        onConfirm={() => { setConfirmLogout(false); logout() }}
+        onCancel={() => setConfirmLogout(false)}
+      />
     </header>
   )
 }

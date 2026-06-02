@@ -3,6 +3,9 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { getProfile, saveProfile } from '../services/profile.js'
 import NavHeader from '../components/NavHeader.jsx'
 import FieldRow from '../components/form/FieldRow.jsx'
+import Card from '../components/ui/Card.jsx'
+import Button from '../components/ui/Button.jsx'
+import { ImageIcon, CheckIcon } from '../components/ui/icons.jsx'
 
 const EMPTY_PROFILE = {
   logo:    { value: null, visible: true },
@@ -70,26 +73,26 @@ export default function ProfilePage() {
       <NavHeader />
       <main class="max-w-xl mx-auto px-4 py-8">
         <div class="mb-6">
-          <h1 class="text-xl font-bold text-gray-900">Business Profile</h1>
+          <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Business Profile</h1>
           <p class="text-sm text-gray-500 mt-1">
             Saved details auto-fill every new invoice you create.
           </p>
         </div>
 
-        <div class="bg-white rounded-xl border border-gray-200 p-6 space-y-1">
+        <Card class="p-6 space-y-1">
           {/* Logo upload */}
           <div class="py-2 mb-1">
-            <label class="block text-xs text-gray-500 mb-2">Logo</label>
+            <label class="block text-xs font-medium text-gray-500 mb-2">Logo</label>
             {profile.logo.value ? (
-              <div class="flex items-center gap-3">
+              <div class="flex items-center gap-4">
                 <img
                   src={profile.logo.value}
                   alt="Logo preview"
-                  class="h-12 w-auto max-w-[120px] object-contain rounded border border-gray-200 p-1"
+                  class="h-14 w-auto max-w-[130px] object-contain rounded-lg border border-gray-200 p-1.5 bg-white"
                 />
                 <button
                   onClick={handleLogoRemove}
-                  class="text-xs text-red-500 hover:text-red-700 transition-colors"
+                  class="text-xs font-medium text-red-500 hover:text-red-700 transition-colors"
                 >
                   Remove
                 </button>
@@ -98,14 +101,12 @@ export default function ProfilePage() {
               <div>
                 <button
                   onClick={() => logoInputRef.current?.click()}
-                  class="flex items-center gap-2 px-3 py-2 text-sm border border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+                  class="group flex flex-col items-center justify-center gap-1.5 w-full py-6 text-sm border-2 border-dashed border-gray-200 rounded-xl text-gray-400 hover:border-brand-300 hover:text-brand-500 hover:bg-brand-50/40 transition-colors"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
-                  </svg>
-                  Upload logo
+                  <ImageIcon size={22} />
+                  <span class="font-medium">Upload logo</span>
+                  <span class="text-xs text-gray-400">PNG or SVG, under 500KB</span>
                 </button>
-                <p class="text-xs text-gray-400 mt-1">Recommended: under 500KB</p>
               </div>
             )}
             <input
@@ -124,18 +125,15 @@ export default function ProfilePage() {
           <FieldRow label="Email"          {...field('email')}   placeholder="hello@example.com" type="email" />
           <FieldRow label="Phone"          {...field('phone')}   placeholder="+91 98200 00000" />
           <FieldRow label="Website"        {...field('website')} placeholder="www.example.com" />
-        </div>
+        </Card>
 
         <div class="mt-5 flex items-center gap-3 justify-end">
           {saved && (
-            <span class="text-sm text-green-600 font-medium">Profile saved.</span>
+            <span class="inline-flex items-center gap-1.5 text-sm text-green-600 font-medium">
+              <CheckIcon size={15} /> Profile saved
+            </span>
           )}
-          <button
-            onClick={handleSave}
-            class="py-2.5 px-6 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-black transition-colors"
-          >
-            Save Profile
-          </button>
+          <Button onClick={handleSave} size="lg">Save Profile</Button>
         </div>
       </main>
     </div>

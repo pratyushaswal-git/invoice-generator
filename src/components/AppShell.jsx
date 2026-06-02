@@ -8,7 +8,7 @@ export default function AppShell({ onSave, savedFeedback = false }) {
 
       {/* Mobile top bar */}
       <div class="md:hidden sticky top-0 z-20 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
-        <span class="text-sm font-semibold text-gray-800">Invoice Generator</span>
+        <span class="text-sm font-semibold text-gray-900">Invoice Generator</span>
       </div>
 
       {/* Two-column layout */}
@@ -24,14 +24,14 @@ export default function AppShell({ onSave, savedFeedback = false }) {
         {/* Right — preview panel. overflow-x-clip (NOT hidden) so action-bar sticky stays relative to viewport */}
         <div class="bg-gray-100 flex flex-col min-w-0 overflow-x-clip">
           {/* Desktop action bar — sticky at top of preview (below NavHeader) */}
-          <div class="hidden md:flex sticky top-14 z-20 bg-white border-b border-gray-200 px-6 py-3 items-center gap-4">
+          <div class="hidden md:flex sticky top-14 z-20 bg-white border-b border-gray-200 shadow-card px-6 py-3 items-center gap-4">
             <ActionBar onSave={onSave} savedFeedback={savedFeedback} />
           </div>
 
           {/* Invoice preview */}
           <div class="flex-1 p-6 flex justify-center pb-20 md:pb-6">
             <div class="w-full max-w-[794px]">
-              <div class="shadow-sm">
+              <div class="shadow-card-hover rounded-sm overflow-hidden">
                 <TemplateWrapper />
               </div>
             </div>
