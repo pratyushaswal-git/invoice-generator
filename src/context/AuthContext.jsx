@@ -3,6 +3,7 @@ import { useContext, useState, useEffect, useCallback } from 'preact/hooks'
 import {
   login as authLogin,
   signup as authSignup,
+  loginWithGoogle as authLoginWithGoogle,
   logout as authLogout,
   onAuthChange,
 } from '../services/auth'
@@ -27,11 +28,12 @@ export function AuthProvider({ children }) {
   // updates `session`, so we don't set it here.
   const login = useCallback((email, password) => authLogin(email, password), [])
   const signup = useCallback((email, password) => authSignup(email, password), [])
+  const loginWithGoogle = useCallback(() => authLoginWithGoogle(), [])
   const logout = useCallback(() => authLogout(), [])
 
   return (
     <AuthContext.Provider
-      value={{ session, login, signup, logout, isLoggedIn: !!session, authLoading }}
+      value={{ session, login, signup, loginWithGoogle, logout, isLoggedIn: !!session, authLoading }}
     >
       {children}
     </AuthContext.Provider>

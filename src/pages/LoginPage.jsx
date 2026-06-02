@@ -4,11 +4,11 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { ensureDemoAccount } from '../services/auth.js'
 import Button from '../components/ui/Button.jsx'
 import { Spinner } from '../components/ui/Loader.jsx'
-import { LogoMark } from '../components/ui/icons.jsx'
+import { LogoMark, GoogleIcon } from '../components/ui/icons.jsx'
 import { inputClass } from '../components/ui/ui.js'
 
 export default function LoginPage() {
-  const { login, signup, isLoggedIn, authLoading } = useAuth()
+  const { login, signup, loginWithGoogle, isLoggedIn, authLoading } = useAuth()
   const [, navigate] = useLocation()
   const [mode, setMode] = useState('signin') // 'signin' | 'signup'
   const [email, setEmail] = useState('demo@example.com')
@@ -38,6 +38,14 @@ export default function LoginPage() {
     else setError(result.error)
   }
 
+  const handleGoogle = async () => {
+    setError(''); setPending(true)
+    const result = await loginWithGoogle()
+    setPending(false)
+    if (result.success) navigate('/dashboard')
+    else if (result.error) setError(result.error)
+  }
+
   const switchMode = () => {
     setMode((m) => (m === 'signin' ? 'signup' : 'signin'))
     setError('')
@@ -48,7 +56,12 @@ export default function LoginPage() {
   return (
     <div
       class="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
-      style="background:radial-gradient(60rem 40rem at 50% -10%, #e0e7ff 0%, rgba(238,242,255,0) 55%), radial-gradient(50rem 40rem at 110% 110%, #eef2ff 0%, rgba(238,242,255,0) 50%), #f9fafb;"
+      style="background:
+        radial-gradient(38rem 28rem at 12% 8%, rgba(129,140,248,0.45), transparent 60%),
+        radial-gradient(42rem 32rem at 88% 12%, rgba(99,102,241,0.40), transparent 60%),
+        radial-gradient(46rem 38rem at 78% 100%, rgba(167,139,250,0.38), transparent 58%),
+        radial-gradient(40rem 34rem at 8% 92%, rgba(199,210,254,0.55), transparent 60%),
+        linear-gradient(160deg, #eef2ff 0%, #f5f3ff 45%, #eef2ff 100%);"
     >
       <div class="w-full max-w-sm relative">
         {/* Card */}
@@ -64,6 +77,24 @@ export default function LoginPage() {
             <p class="text-sm text-gray-500 mt-1">
               {isSignup ? 'Start creating invoices in seconds' : 'Sign in to manage your invoices'}
             </p>
+          </div>
+
+          {/* Google sign-in */}
+          <button
+            type="button"
+            onClick={handleGoogle}
+            disabled={pending}
+            class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-lg border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none"
+          >
+            <GoogleIcon size={18} />
+            Continue with Google
+          </button>
+
+          {/* Divider */}
+          <div class="flex items-center gap-3 my-5">
+            <div class="flex-1 h-px bg-gray-200" />
+            <span class="text-xs font-medium text-gray-400">or</span>
+            <div class="flex-1 h-px bg-gray-200" />
           </div>
 
           {/* Form */}
