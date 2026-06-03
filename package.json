@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "shots": "node scripts/capture-shots.mjs"
+    "shots": "node scripts/capture-shots.mjs",
+    "pitch": "python -X utf8 scripts/build-pitch-pdf.py"
   },
   "dependencies": {
     "firebase": "^12.14.0",

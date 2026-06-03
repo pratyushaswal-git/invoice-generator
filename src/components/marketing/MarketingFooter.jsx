@@ -1,8 +1,11 @@
 import { Link } from 'wouter/preact'
 import { LogoMark } from '../ui/icons.jsx'
+import PitchDownloadLink from './PitchDownloadLink.jsx'
 
 const PORTFOLIO = 'https://pratyush-software-portfolio.vercel.app/'
 const EMAIL = 'pratyush.aswal@gmail.com'
+const LINKEDIN = 'https://www.linkedin.com/in/pratyush-aswal/'
+const TWITTER = 'https://x.com/PratyTech'
 
 export default function MarketingFooter() {
   const year = new Date().getFullYear()
@@ -47,8 +50,11 @@ export default function MarketingFooter() {
           <div>
             <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Get in touch</h4>
             <ul class="space-y-2 text-sm">
-              <li><a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900">Portfolio ↗</a></li>
               <li><a href={`mailto:${EMAIL}`} class="text-gray-600 hover:text-gray-900">{EMAIL}</a></li>
+              <li><a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900">Portfolio ↗</a></li>
+              <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900">LinkedIn ↗</a></li>
+              <li><a href={TWITTER} target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900">X (Twitter) ↗</a></li>
+              <li><PitchDownloadLink variant="footer" /></li>
             </ul>
           </div>
         </div>

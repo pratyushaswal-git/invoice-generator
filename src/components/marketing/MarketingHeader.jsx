@@ -3,6 +3,7 @@ import { Link } from 'wouter/preact'
 import { useAuth } from '../../context/AuthContext.jsx'
 import Button from '../ui/Button.jsx'
 import { LogoMark } from '../ui/icons.jsx'
+import PitchDownloadLink from './PitchDownloadLink.jsx'
 
 export default function MarketingHeader() {
   const { isLoggedIn } = useAuth()
@@ -44,6 +45,7 @@ export default function MarketingHeader() {
         </nav>
 
         <div class="flex items-center gap-2">
+          <PitchDownloadLink variant="header" />
           {isLoggedIn ? (
             <Button href="/dashboard" size="sm">Go to dashboard</Button>
           ) : (
@@ -76,6 +78,7 @@ export default function MarketingHeader() {
               {label}
             </a>
           ))}
+          <PitchDownloadLink variant="mobile" />
         </div>
       )}
     </header>
