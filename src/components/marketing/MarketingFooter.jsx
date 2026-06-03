@@ -50,6 +50,7 @@ export default function MarketingFooter() {
           <div>
             <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Get in touch</h4>
             <ul class="space-y-2 text-sm">
+              <li><Link href="/contact" class="text-gray-600 hover:text-gray-900">Book a demo</Link></li>
               <li><a href={`mailto:${EMAIL}`} class="text-gray-600 hover:text-gray-900">{EMAIL}</a></li>
               <li><a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900">Portfolio ↗</a></li>
               <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900">LinkedIn ↗</a></li>

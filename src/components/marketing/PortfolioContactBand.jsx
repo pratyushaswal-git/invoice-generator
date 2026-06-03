@@ -25,19 +25,20 @@ export default function PortfolioContactBand() {
 
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white text-brand-700 text-sm font-semibold shadow-sm hover:bg-gray-50 transition active:scale-[.98]"
+          >
+            Book a demo
+            <span aria-hidden>→</span>
+          </a>
+          <a
             href={PORTFOLIO}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white text-brand-700 text-sm font-semibold shadow-sm hover:bg-gray-50 transition active:scale-[.98]"
-          >
-            Visit our portfolio
-            <span aria-hidden>↗</span>
-          </a>
-          <a
-            href={`mailto:${EMAIL}?subject=Project%20enquiry%20from%20Invoice%20Generator`}
             class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white/10 text-white text-sm font-semibold border border-white/25 hover:bg-white/20 transition active:scale-[.98]"
           >
-            Email us
+            Visit the portfolio
+            <span aria-hidden>↗</span>
           </a>
         </div>
 

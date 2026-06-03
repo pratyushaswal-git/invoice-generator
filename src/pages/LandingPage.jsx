@@ -90,8 +90,11 @@ export default function LandingPage() {
           </p>
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button href={ctaHref} size="lg" class="w-full sm:w-auto">Try the live demo →</Button>
-            <Button href="#features" variant="secondary" size="lg" class="w-full sm:w-auto">Explore features</Button>
+            <Button href="/contact" variant="secondary" size="lg" class="w-full sm:w-auto">Book a demo</Button>
           </div>
+          <a href="#features" class="mt-3 inline-block text-sm font-medium text-gray-500 hover:text-gray-700">
+            Or explore the features ↓
+          </a>
           <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-400">
             <span class="inline-flex items-center gap-1.5"><CheckIcon size={15} /> Free to use</span>
             <span class="inline-flex items-center gap-1.5"><CheckIcon size={15} /> No watermark</span>

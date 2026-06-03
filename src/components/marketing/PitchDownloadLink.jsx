@@ -39,7 +39,7 @@ export default function PitchDownloadLink({ variant = 'header', class: extra = '
     <a
       href={PITCH_PDF_HREF}
       download={PITCH_PDF_FILENAME}
-      class={`hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-gray-200 bg-white/70 text-sm font-medium text-gray-700 hover:bg-white hover:border-gray-300 hover:text-gray-900 transition-colors ${extra}`}
+      class={`hidden lg:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-gray-200 bg-white/70 text-sm font-medium text-gray-700 hover:bg-white hover:border-gray-300 hover:text-gray-900 transition-colors ${extra}`}
     >
       <DownloadIcon size={14} />
       Pitch deck

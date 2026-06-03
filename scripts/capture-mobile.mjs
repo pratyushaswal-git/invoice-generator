@@ -8,6 +8,27 @@ const BASE = process.env.SHOT_BASE || 'http://localhost:5173'
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'shots')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+function clickSeededInvoiceRow() {
+  const candidates = [...document.querySelectorAll('tr, [role="row"], li, a, button')]
+  const row = candidates.find((el) =>
+    el.tagName === 'TR' && /nexasync/i.test(el.textContent || '')
+  )
+  if (row) {
+    const open = [...row.querySelectorAll('button, a')]
+      .find((el) => /open/i.test(el.textContent || ''))
+    if (open) { open.click(); return true }
+    row.click(); return true
+  }
+  const openBtn = [...document.querySelectorAll('button, a')]
+    .find((el) => /open/i.test(el.textContent || '') &&
+                  /nexasync/i.test(el.closest('tr, li, [role="row"]')?.textContent || ''))
+  if (openBtn) { openBtn.click(); return true }
+  const cardLink = [...document.querySelectorAll('a, button')]
+    .find((el) => /nexasync/i.test(el.textContent || ''))
+  if (cardLink) { cardLink.click(); return true }
+  return false
+}
+
 async function run() {
   await mkdir(OUT, { recursive: true })
   const browser = await puppeteer.launch({
@@ -41,12 +62,9 @@ async function run() {
   console.log('→ mobile-dashboard.png')
   await page.screenshot({ path: join(OUT, 'mobile-dashboard.png') })
 
-  // Editor
-  console.log('→ click New Invoice')
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find((x) => /New Invoice/i.test(x.textContent || ''))
-    if (b) b.click()
-  })
+  // Editor — open the seeded INV-001 (rich Premium-templated invoice)
+  console.log('→ open seeded INV-001')
+  await page.evaluate(`(${clickSeededInvoiceRow.toString()})()`)
   try {
     await page.waitForSelector('#invoice-print-target', { timeout: 30000 })
   } catch {

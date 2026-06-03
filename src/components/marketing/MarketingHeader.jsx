@@ -18,10 +18,10 @@ export default function MarketingHeader() {
   }, [])
 
   const navLinks = [
-    ['Features', '#features'],
-    ['Templates', '#templates'],
-    ['How it works', '#how'],
-    ['FAQ', '#faq'],
+    ['Features', '/#features'],
+    ['Templates', '/#templates'],
+    ['How it works', '/#how'],
+    ['Contact', '/contact'],
   ]
 
   return (
@@ -36,7 +36,7 @@ export default function MarketingHeader() {
           <span class="font-bold text-gray-900 tracking-tight">Invoice Generator</span>
         </Link>
 
-        <nav class="hidden md:flex items-center gap-7">
+        <nav class="hidden lg:flex items-center gap-7">
           {navLinks.map(([label, href]) => (
             <a key={href} href={href} class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               {label}
@@ -50,12 +50,12 @@ export default function MarketingHeader() {
             <Button href="/dashboard" size="sm">Go to dashboard</Button>
           ) : (
             <>
-              <Button href="/login" variant="ghost" size="sm" class="hidden sm:inline-flex">Sign in</Button>
+              <Button href="/login" variant="ghost" size="sm" class="hidden lg:inline-flex">Sign in</Button>
               <Button href="/login" size="sm">Get started</Button>
             </>
           )}
           <button
-            class="md:hidden p-2 -mr-2 rounded-lg hover:bg-gray-100 transition-colors"
+            class="lg:hidden p-2 -mr-2 rounded-lg hover:bg-gray-100 transition-colors"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -67,7 +67,7 @@ export default function MarketingHeader() {
       </div>
 
       {menuOpen && (
-        <div class="md:hidden border-t border-gray-100 bg-white px-5 py-3 flex flex-col gap-1 animate-fade-in">
+        <div class="lg:hidden border-t border-gray-100 bg-white px-5 py-3 flex flex-col gap-1 animate-fade-in">
           {navLinks.map(([label, href]) => (
             <a
               key={href}

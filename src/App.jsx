@@ -12,6 +12,7 @@ import Loader from './components/ui/Loader.jsx'
 const TermsPage = lazy(() => import('./pages/legal/TermsPage.jsx'))
 const PrivacyPage = lazy(() => import('./pages/legal/PrivacyPage.jsx'))
 const CookiePage = lazy(() => import('./pages/legal/CookiePage.jsx'))
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 
 function ProtectedRoute({ component: Component }) {
   const { isLoggedIn, authLoading } = useAuth()
@@ -36,6 +37,7 @@ export default function App() {
       <Route path="/terms">{() => <LazyLegal component={TermsPage} />}</Route>
       <Route path="/privacy">{() => <LazyLegal component={PrivacyPage} />}</Route>
       <Route path="/cookies">{() => <LazyLegal component={CookiePage} />}</Route>
+      <Route path="/contact">{() => <LazyLegal component={ContactPage} />}</Route>
       <Route path="/dashboard">
         {() => <ProtectedRoute component={DashboardPage} />}
       </Route>
