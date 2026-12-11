@@ -5,3 +5,8 @@ dist/
 .claude/settings.local.json
 DEPLOYMENT.md
 .cache/
+
+# Local-only working notes (kept on disk, not published)
+CLAUDE.md
+CLAUDE_PHASE2.md
+.claude/

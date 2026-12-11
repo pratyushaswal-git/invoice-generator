@@ -1,126 +1,103 @@
 # Invoice Generator
 
-A fast, client-side invoice generator for freelancers and small businesses. Fill in your details, pick a template, and save as PDF directly from the browser.
+A free invoice maker for freelancers and small businesses in India. Fill in the form, watch the invoice
+update beside it, pick one of four designs and save it as a PDF. Sign in (email or Google) and it
+remembers your business details and keeps every invoice you've made.
 
-**Live URL:** _(deploy to Hostinger — see below)_  
-**Repository:** https://github.com/pratyushaswal-git/invoice-generator
+**Live:** https://invoice-generator-phi-liart.vercel.app (on the login page, the **demo** account opens a
+dashboard with sample invoices)
+
+![Invoice editor with live preview](public/shots/editor.png)
 
 ---
 
 ## Features
 
-### Editor (Phase 1)
-- 4 invoice templates: Clean, Fresh, Dark, Premium
-- Business + client details with per-field visibility toggles
-- Line items with auto-calculated amounts
-- Custom tax / charge rows (percentage or fixed)
-- Logo upload (base64 — no server needed)
-- PDF export via browser print dialog — zero dependencies
-- Fully responsive — works on mobile
+- **Live editor:** business and client details, line items with automatic amounts, and any number of tax
+  or charge rows, each a percentage or a fixed amount (CGST and SGST at 9% are filled in to start).
+- **Show or hide any field:** every optional field has its own visibility toggle, so the same form works for
+  a GST-registered business and a freelancer without a GSTIN.
+- **Four templates:** Minimal, Fresh, Dark and Premium. Switch at any time without losing what you typed.
+- **PDF export with no PDF library:** each template has its own print stylesheet (A4 page, margins, colours
+  kept), and the browser's "Save as PDF" does the rest. The text in the PDF stays selectable.
+- **Logo upload**, stored with the invoice.
+- **Accounts:** email and password or Google sign-in (Firebase Auth). Save your business profile once and
+  it fills in every new invoice. Invoices are numbered automatically (INV-001, INV-002, ...).
+- **Dashboard:** every saved invoice in a table, to open, edit or delete.
+- **Marketing site:** landing page, privacy, terms and cookie pages, a contact form, and a downloadable
+  pitch deck.
 
-### Auth & Dashboard (Phase 2)
-- Login / logout (demo credentials, `sessionStorage`)
-- Business profile — save once, auto-fills every new invoice
-- Dashboard — list, open, and delete saved invoices
-- Save button — creates or updates invoices in `localStorage`
-- Auto invoice numbering (INV-001, INV-002, …)
-- Pre-seeded demo data visible immediately after first login
+## How it's built
 
----
-
-## Demo credentials
-
-| Email | Password | Notes |
-|---|---|---|
-| demo@example.com | demo123 | Pre-seeded: 2 invoices + business profile |
-| test@example.com | test123 | Empty — demonstrates the new-user experience |
-
----
-
-## Tech Stack
-
-| Layer | Choice |
+| | |
 |---|---|
-| Framework | [Preact](https://preactjs.com/) 10 — 3KB, React-compatible API |
-| Build tool | [Vite 5](https://vitejs.dev/) |
-| Routing | [wouter](https://github.com/molefrog/wouter) 2 — 1.5KB |
-| Styling | Tailwind CSS (app shell) + plain CSS (invoice templates) |
-| PDF export | `window.print()` — browser native |
-| Storage | `localStorage` (invoices, profile) · `sessionStorage` (session) |
-| Runtime deps | `preact` + `wouter` only |
+| UI | Preact 10 (React-compatible, 3 KB), wouter for routing |
+| Build | Vite 5 |
+| Styling | Tailwind CSS for the app shell, plain CSS for the invoice templates |
+| Accounts and data | Firebase Auth and Cloud Firestore |
+| Contact form | A Vercel serverless function that sends email through Resend |
+| Hosting | Vercel |
 
----
+Some decisions worth pointing out:
 
-## Getting Started
+- **Small on purpose.** The only runtime dependencies are Preact, wouter and Firebase. The four templates are
+  lazy-loaded, so you download only the one you're looking at.
+- **Templates are isolated from the app's CSS.** Tailwind styles the editor and dashboard; templates use
+  their own plain CSS, so a utility class can never leak into a printed invoice.
+- **Data is per user.** Invoices live under `users/{uid}/invoices` and the profile on `users/{uid}`.
+  The Firebase web keys are public by design: access control belongs to Firestore security rules, which
+  are set in the Firebase console rather than kept in this repo.
+- **One source of truth for an invoice.** The whole invoice is one state object in `InvoiceContext`
+  (`src/state/initialState.js` describes its shape), and every optional field carries a `visible` flag
+  that the templates check before rendering it.
+- **Assets are generated, not drawn by hand.** `npm run shots` captures the screenshots with Puppeteer, and
+  Python scripts build the pitch-deck PDF and the Open Graph image from them.
+
+## Run it locally
+
+You need Node 18+ and a Firebase project with Authentication (email and Google) and Firestore turned on.
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # paste your Firebase web-app config
+npm run dev                  # http://localhost:5173
 ```
 
-Open **http://localhost:5173**. Log in with `demo@example.com` / `demo123`.
+`RESEND_API_KEY` is only needed for the contact form, which runs as a Vercel function.
 
----
-
-## Building for Production
+## Commands
 
 ```bash
-npm run build
+npm run dev       # dev server
+npm run build     # production build into dist/
+npm run preview   # serve the build locally
+npm run shots     # capture app screenshots (Puppeteer)
+npm run pitch     # build the pitch-deck PDF (Python)
+npm run og        # build the Open Graph image (Python)
 ```
 
-Output goes to `/dist`. Preview locally before deploying:
-
-```bash
-npm run preview
-```
-
----
-
-## Deploying to Hostinger
-
-1. Run `npm run build`
-2. Open **Hostinger hPanel → File Manager → `public_html/`**
-3. Upload the entire contents of `/dist` (`index.html` + `assets/`)
-
-Alternatively, use FTP (FileZilla, Cyberduck).
-
-> No `.htaccess` or server config needed — pure static app.
-
-If hosting at a subdirectory (e.g. `yourdomain.com/invoices/`), set `base` in `vite.config.js`:
-```js
-base: '/invoices/'
-```
-
----
-
-## Project Structure
+## Project layout
 
 ```
+api/contact.js          # contact form → Resend
 src/
-├── services/               Auth, profile, invoices CRUD, seed data
-├── context/                InvoiceContext, AuthContext
-├── pages/                  LoginPage, DashboardPage, ProfilePage, EditorPage
-├── components/             NavHeader, ActionBar, AppShell, form fields
-│   └── form/               FieldRow, LogoUpload, section components
-├── templates/              minimal · fresh · dark · premium (lazy chunks)
-├── state/                  initialState.js — invoice data shape
-└── utils/                  calc.js, formatCurrency.js, shouldShow.js
+├── pages/              # Landing, Login, Dashboard, Editor, Profile, Contact, legal/
+├── context/            # InvoiceContext, AuthContext
+├── services/           # Firebase setup, auth, invoices, profile, demo seed data
+├── components/
+│   ├── form/           # FieldRow (value + visibility toggle), logo upload, sections
+│   └── marketing/      # header, footer, FAQ, browser frame
+├── templates/          # minimal, fresh, dark, premium (each with its own CSS)
+├── state/              # the invoice's data shape
+└── utils/              # totals, currency formatting, shouldShow()
+scripts/                # screenshots, pitch deck, OG image
 ```
 
----
+## Author
 
-## How PDF Export Works
+Built by [Pratyush](https://pratyushbuilds.com/engineering), a software engineer in Hyderabad, India.
 
-Click **Download PDF**. The browser print dialog opens — select **"Save as PDF"** as the destination.
+## License
 
-Each template has a `@media print` stylesheet that hides everything except the invoice, sets A4 page size and margins, and preserves colors. Output is pixel-perfect and text-selectable with zero JS overhead.
-
----
-
-## Development Notes
-
-- Import hooks from `preact/hooks`, not `react`
-- Tailwind is for the app shell only — do not use Tailwind inside template JSX
-- All invoice state lives in `InvoiceContext` — read/write via `useInvoice()`
-- `shouldShow(field)` must be called before rendering any optional field in a template
-- Auth is demo-only: hardcoded credentials, no hashing, `sessionStorage` only
+© Pratyush. The source is public to read and learn from. It is not licensed for reuse or
+redistribution.
